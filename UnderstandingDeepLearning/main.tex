@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper,openany]{ctexbook}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{xcolor}
+\usepackage{marginnote}
+\usepackage[
+  a4paper,
+  inner=3.9cm,
+  outer=3.9cm,
+  top=2.54cm,
+  bottom=2.54cm,
+  marginparwidth=2.3cm,
+  marginparsep=0.5cm
+]{geometry}
+\usepackage{perpage}
+
+\graphicspath{{figures/}}
+
+\definecolor{kwline}{HTML}{0F766E}
+\definecolor{kwbg}{HTML}{F0FDFA}
+\definecolor{kwink}{HTML}{334155}
+
+\setlength{\marginparpush}{2pt}
+\reversemarginpar
+\hyphenation{rev-o-lu-tion-ized dra-mat-i-cally ar-chi-tec-tures re-in-force-ment pa-ram-e-ters ap-pen-di-ces gen-er-a-tive}
+
+\newcounter{kwnote}
+\MakePerPage{kwnote}
+
+\newcommand{\kwnotebox}[3]{%
+  \setlength{\fboxsep}{2.4pt}%
+  \setlength{\fboxrule}{0.35pt}%
+  \begin{minipage}[t]{\marginparwidth}
+    \raggedright
+    {\fontsize{6.5pt}{7.8pt}\selectfont\color{kwline}\textbf{#1}}\par
+    \nointerlineskip
+    \vspace{0.3pt}%
+    \fcolorbox{kwline}{kwbg}{%
+      \parbox[t]{\dimexpr\marginparwidth-2\fboxsep-2\fboxrule\relax}{%
+        \raggedright\sloppy
+        \setlength{\parindent}{0pt}%
+        \setlength{\parskip}{0pt}%
+        \setlength{\baselineskip}{7.8pt}%
+        {\fontsize{6.5pt}{7.8pt}\selectfont\color{kwline}\textbf{#2}}\par
+        \vspace{0.8pt}%
+        {\fontsize{6.5pt}{7.8pt}\selectfont\color{kwink}#3}%
+      }%
+    }%
+  \end{minipage}%
+}
+
+\newcommand{\kw}[2]{%
+  \stepcounter{kwnote}%
+  #1\marginnote{\kwnotebox{\thekwnote}{#1}{#2}}%
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=teal,
+  urlcolor=teal,
+  citecolor=teal
+}
+
+\ctexset{
+  chapter/format = \Huge\bfseries\raggedright,
+  section/format = \Large\bfseries\raggedright,
+  subsection/format = \large\bfseries\raggedright,
+  part/format = \Huge\bfseries\raggedright
+}
+
+\title{Understanding Deep Learning}
+\author{Simon J.D.\ Prince}
+\date{February 8, 2026}
+
+\begin{document}
+
+\frontmatter
+\tableofcontents
+\clearpage
+\input{chapters/00_preface}
+\input{chapters/00_acknowledgements}
+\input{chapters/00_attribution}
+
+\mainmatter
+
+\part{Supervised learning pipeline}
+\include{chapters/01_introduction/chapter}
+
+\end{document}

@@ -1,0 +1,48 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+Artificial intelligence, or \kw{AI}{人工智能：用机器模拟智能行为。}, is concerned with building systems that simulate intelligent
+behavior. It encompasses a wide range of approaches, including those based on logic,
+search, and probabilistic reasoning. \kw{Machine learning}{机器学习：通过拟合数学模型从数据中学习决策。} is a subset of AI that learns to
+make decisions by fitting mathematical models to observed data. This area has seen
+explosive growth and is now (incorrectly) almost synonymous with the term AI.
+
+A \kw{deep neural network}{深度神经网络，简称 deep network。} (or deep network for short) is a type of machine learning
+model, and the process of fitting these models to data is referred to as \kw{deep learning}{深度学习：把深度网络拟合到数据的过程。}. At
+the time of writing, deep networks are the most powerful and practical machine learning
+models and are often encountered in day-to-day life. It is commonplace to translate text
+to another language using a natural language processing algorithm, to search for images
+of a given object using a computer vision system, or to converse with a digital assistant
+via a speech recognition interface. All of these applications are powered by deep learning.
+
+As the title suggests, this book aims to help a reader new to this field understand
+the principles behind deep learning. The book is neither terribly theoretical (there are
+no proofs) nor extremely practical (there is almost no code). The goal is to explain the
+underlying ideas; after consuming this volume, the reader will be able to apply deep
+learning to novel situations where there is no existing recipe for success.
+
+Machine learning methods can coarsely be divided into three areas: \kw{supervised}{有监督学习：从带标签的输入/输出对中学习映射。},
+\kw{unsupervised}{无监督学习：只根据输入数据描述其结构，没有输出标签。}, and \kw{reinforcement learning}{强化学习：智能体通过行动获得回报并学习策略。}. At the time of writing, the cutting-edge methods
+in all three areas rely on deep learning (figure~\ref{fig:1.1}). This introductory chapter describes
+these three areas at a high level, and this taxonomy is also loosely reflected in the book's
+organization. Whether we like it or not, deep learning is poised to change our world,
+and this change will not all be positive. Hence, this chapter also contains a brief primer
+on AI ethics. We conclude with advice on how to make the most of this book.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{ch01/fig1_1_overview.pdf}
+\caption{Machine learning is an area of artificial intelligence that fits mathematical
+models to observed data. It can coarsely be divided into supervised learning,
+unsupervised learning, and reinforcement learning. Deep neural networks
+contribute to each of these areas.}
+\label{fig:1.1}
+\end{figure}
+
+\input{chapters/01_introduction/01_supervised_learning}
+\input{chapters/01_introduction/02_unsupervised_learning}
+\input{chapters/01_introduction/03_reinforcement_learning}
+\input{chapters/01_introduction/04_ethics}
+\input{chapters/01_introduction/05_structure_of_book}
+\input{chapters/01_introduction/06_other_books}
+\input{chapters/01_introduction/07_how_to_read_this_book}
