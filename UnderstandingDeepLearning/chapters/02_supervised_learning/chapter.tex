@@ -1,0 +1,20 @@
+\chapter{Supervised learning}
+\label{ch:supervised-learning}
+
+A supervised learning model defines a mapping from one or more inputs to one or more outputs. For example, the input might be the age and \kw{mileage}{里程：行驶了多少公里。} of a second-hand Toyota Prius, and the output might be the estimated value of the car in dollars.
+
+The model is just a mathematical function (i.e., an equation); when the inputs are passed through this function, it computes the output, and this is termed \emph{inference}. The model equation also contains \emph{parameters}. Different parameter values change the outcome of the computation; the model equation describes a family of possible relationships between inputs and outputs, and the parameters specify the particular relationship.
+
+When we \emph{train} or \emph{learn} a model, we find parameters that describe the true relationship between inputs and outputs. A learning algorithm takes a training set of input/output pairs and \kw{manipulates}{操纵；调整} the parameters until the inputs predict their corresponding outputs as closely as possible. If the model works well for these training pairs, then we hope it will make good predictions for new inputs where the true output is unknown.
+
+The goal of this chapter is to expand on these ideas. First, we describe this framework more formally and introduce some notation. Then we work through a simple example in which we use a straight line to describe the relationship between input and output. This linear model is both familiar and easy to visualize, but \kw{nevertheless}{然而：尽管；尽管如此。} illustrates all the main ideas of supervised learning.
+
+\input{chapters/02_supervised_learning/01_supervised_learning_overview}
+\input{chapters/02_supervised_learning/01_pipeline_notes}
+\input{chapters/02_supervised_learning/02_linear_regression_example}
+\input{chapters/02_supervised_learning/02_fit_notes}
+\input{chapters/02_supervised_learning/03_summary}
+\input{chapters/02_supervised_learning/04_notes}
+\input{chapters/02_supervised_learning/05_problems}
+
+\udlglossary{chapters/02_supervised_learning/glossary.tex}

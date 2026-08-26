@@ -1,0 +1,20 @@
+\section{Summary}
+\label{sec:sl-summary}
+
+A supervised learning model is a function $y = f[x, \phi]$ that relates inputs $x$ to outputs $y$.
+The particular relationship is determined by parameters $\phi$. To train the model, we
+define a loss function $L[\phi]$ over a training dataset $\{x_i, y_i\}$. This quantifies the mismatch
+between the model predictions $f[x_i, \phi]$ and observed outputs $y_i$ as a function of the
+parameters $\phi$. Then we search for the parameters that minimize the loss. We evaluate
+the model on a different set of test data to see how well it generalizes to new inputs.
+
+Chapters 3--9 expand on these ideas. First, we tackle the model itself; 1D linear
+regression has the obvious drawback that it can only describe the relationship between the
+input and output as a straight line. Shallow neural networks (chapter~3) are only slightly
+more complex than linear regression but describe a much larger family of input/output
+relationships. Deep neural networks (chapter~4) are just as expressive but can describe
+complex functions with fewer parameters and work better in practice.
+
+Chapter~5 investigates loss functions for different tasks and reveals the theoretical
+\kw{underpinnings}{理论基础：最小二乘为什么合理。} of the least-squares loss. Chapters 6 and 7 discuss the training process.
+Chapter~8 discusses how to measure model performance. Chapter~9 considers \kw{regularization}{正则化：约束模型，减轻过拟合，改善测试表现。} techniques, which aim to improve that performance.

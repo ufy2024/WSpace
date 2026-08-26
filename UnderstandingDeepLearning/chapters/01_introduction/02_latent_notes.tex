@@ -1,0 +1,95 @@
+% 学习笔记：underlying variables 与 latent variables
+\startudlnotes
+\subsection*{笔记：Underlying variables 和 Latent variables}
+\markright{Underlying / latent variables}
+
+图~\ref{fig:ch1-faces} 的说明写的是 \kw{underlying variables}{底层变量：世界里真正驱动数据变化的少数因素，如 42 块脸部肌肉。}；
+紧接着正文又写成 \kw{underlying latent variables}{底层潜变量：原书把``世界里的原因''和``模型里的隐变量''叠在一起说。}。
+这两个词不是同义词，一个在世界里，一个在模型里。
+
+\vspace{0.35em}
+\noindent\textbf{一句话。}
+Underlying variables 是数据\textbf{本来}由哪些少数因素变出来的；
+latent variables 是我们\textbf{人为规定}的低维编码，用来让模型生成这些数据。
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily,
+  >=Stealth,
+  box/.style={
+    draw=kwline, rounded corners=2.2pt, align=center,
+    inner sep=5pt, line width=0.45pt, minimum height=1.28cm
+  },
+  world/.style={box, fill=white, text width=2.72cm},
+  model/.style={box, fill=kwbg, text width=2.72cm},
+  lab/.style={font=\scriptsize\sffamily\bfseries, text=kwline}
+]
+  % 世界
+  \node[lab] at (2.9, 2.55) {世界（图~\ref{fig:ch1-faces}）};
+  \node[world] (m) at (0.0, 1.55) {42 块肌肉\\光照、姿态};
+  \node[world] (imgw) at (5.8, 1.55) {脸的照片\\几十万像素};
+  \draw[kwline,->,line width=0.9pt] (m) -- node[above, font=\scriptsize] {物理过程} (imgw);
+  \node[font=\scriptsize, text=kwink] at (2.9, 0.72) {underlying variables：真实原因，常常可解释};
+
+  % 模型
+  \node[lab] at (2.9, -0.15) {模型（图~\ref{fig:ch1-latent}）};
+  \node[model] (z) at (0.0, -1.15) {$\mathbf{z}\sim\mathcal{N}(\mathbf{0},\mathbf{I})$\\低维噪声};
+  \node[model] (imgm) at (5.8, -1.15) {生成的脸\\同样高维};
+  \draw[kwline,->,line width=0.9pt] (z) -- node[above, font=\scriptsize] {深度网络 $g(\mathbf{z})$} (imgm);
+  \node[font=\scriptsize, text=kwink] at (2.9, -1.98) {latent variables：模型里的旋钮，分布是我们定的};
+\end{tikzpicture}
+\notecaption{同一张脸，两条故事。上：世界用少数物理量生成像素。下：模型用少数隐变量生成像素。两条箭头形状相似，变量的来源不同。}
+\label{fig:ch1-underlying-vs-latent}
+\end{center}
+
+\noindent\textbf{为什么原书会混着写。}
+图~\ref{fig:ch1-faces} 先给一个能摸到的例子：同一张脸、同一光照，大约 42 个数（肌肉收缩）就够解释大部分变化。
+这些数是 \emph{underlying} 的——它们在拍照之前就已经存在。
+但换到自然图像、音乐、文本，往往找不到对应的``肌肉''。
+于是模型不再去找真实原因，而是自己发明一组更低维的 \emph{latent} 变量，并规定它们服从简单分布；深度网络只负责 $z\mapsto x$。
+原书说 ``underlying latent variables''，意思是：我们用 latent 去\textbf{扮演}那些 underlying 因素。
+
+\vspace{0.35em}
+\noindent\textbf{对照。}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}
+  >{\centering\bfseries\color{kwline}}p{2.15cm}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  @{}}
+\toprule
+& \textbf{\color{kwline}是谁的变量}
+& \textbf{\color{kwline}能不能看见}
+& \textbf{\color{kwline}例子} \\
+\midrule
+Underlying
+  & 世界里的真实因素
+  & 通常看不见\newline 常有物理含义
+  & 42 块面部肌肉 \\
+Latent
+  & 模型里设定的隐编码
+  & 设计上就不可见\newline 先验很简单
+  & $z\sim\mathcal{N}(0,I)$ \\
+Observed
+  & 测量到的数据本身
+  & 直接看得见
+  & 像素、词、波形 \\
+\bottomrule
+\end{tabularx}
+\notecaption{三个层级。Underlying 属于世界，latent 属于模型，observed 才是训练集里的 $x$。}
+\label{fig:ch1-var-three}
+\end{center}
+
+\noindent\textbf{对齐了会怎样。}
+若某一维 $z$ 刚好对应``微笑程度''或``头往左转''，就说表示被 \kw{disentangled}{解耦：单个隐维度对应一个可解释因素。}。
+图~\ref{fig:ch1-interp} 的插值能看起来自然，是因为中间那些 $z$ 仍然落在``像一张脸''的低维集合上。
+但 latent 不必等于 underlying：多数时候 $z$ 只是好用的压缩码，并不对应某块肌肉。
+生成仍然成立——模型要的是 $g(z)$ 像真数据，不是 $z$ 有名字。
+
+读图~\ref{fig:ch1-latent} 时可以记：左边简单分布里的是 latent；它们在\textbf{理想情况下}近似右边高维数据的 underlying 因素。
+\stopudlnotes

@@ -1,0 +1,18 @@
+\section{Minimizing and maximizing}
+\label{app:argmin}
+
+Some special functions are used repeatedly throughout the text:
+
+\begin{itemize}
+  \item The function $\min_{x}[f[x]]$ returns the minimum value of the function $f[x]$ over all
+        possible values of the variable $x$. This notation is often used without specifying
+        the details of how this minimum might be found.
+  \item The function $\operatorname{argmin}_{x}[f[x]]$ returns the value of $x$ that minimizes $f[x]$, so if $y =
+        \operatorname{argmin}_{x}[f[x]]$, then $\min_{x}[f[x]] = f[y]$.
+  \item The functions $\max_{x}[f[x]]$ and $\operatorname{argmax}_{x}[f[x]]$ perform the equivalent operations for
+        maximizing functions.
+\end{itemize}
+
+In chapter~\ref{ch:supervised-learning}, training is written as $\hat{\phi} = \operatorname{argmin}_{\phi}\, L[\phi]$: we do not yet care
+how the minimum is found, only that $\hat{\phi}$ is a parameter vector at which the loss is as small
+as possible.

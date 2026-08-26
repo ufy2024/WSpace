@@ -1,0 +1,30 @@
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+\markright{Notes}
+
+\paragraph{Loss functions vs.\ cost functions.}
+In much of machine learning and in this book, the terms
+loss function and cost function are used interchangeably. However, more properly, a loss function
+is the individual term associated with a data point (i.e., each of the squared terms on the right-hand
+side of equation~\ref{eq:sl-ls}), and the cost function is the overall quantity that is minimized (i.e.,
+the entire right-hand side of equation~\ref{eq:sl-ls}). A cost function can contain additional terms that
+are not associated with individual data points (see section~9.1). More generally, an \kw{objective function}{目标函数：任何要被最大化或最小化的函数。} is any function that is to be maximized or minimized.
+
+\paragraph{Generative vs.\ discriminative models.}
+The models $y = f[x, \phi]$ in this chapter are \kw{discriminative}{判别式：从测量 $x$ 直接预测输出 $y$。} models. These make an output prediction $y$ from real-world measurements $x$. Another
+approach is to build a \kw{generative}{生成式：把测量 $x$ 写成输出 $y$ 的函数。} model $x = g[y, \phi]$, in which the real-world measurements $x$
+are computed as a function of the output $y$
+(\kw{Problem 2.3}{习题 2.3：把直线回归改写成生成模型，看预测是否相同。}).
+
+The generative approach has the disadvantage that it doesn't directly predict $y$. To perform
+inference, we must invert the generative equation as $y = g^{-1}[x, \phi]$, and this may be difficult.
+However, generative models have the advantage that we can build in \kw{prior knowledge}{先验知识：关于数据如何生成的已知结构。} about how
+the data were created. For example, if we wanted to predict the 3D position and orientation $y$
+of a car in an image $x$, then we could build knowledge about car shape, 3D geometry, and light
+transport into the function $x = g[y, \phi]$.
+
+This seems like a good idea, but in fact, discriminative models dominate modern machine
+learning; the advantage gained from exploiting prior knowledge in generative models is usually
+\kw{trumped}{被压过：灵活判别模型加大数据，通常胜过手写生成过程。} by learning very flexible discriminative models with large amounts of training data.
+
+\input{chapters/02_supervised_learning/04_notes_study}

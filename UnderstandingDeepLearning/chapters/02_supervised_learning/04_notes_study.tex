@@ -1,0 +1,36 @@
+% 学习笔记：损失/代价/目标；判别/生成
+\startudlnotes
+\subsection*{笔记：两组容易混的名字}
+\markright{损失 / 判别与生成}
+
+原书 Notes 里有两处用词，正文里几乎不区分，做题时却会碰到。
+
+\vspace{0.35em}
+\noindent\textbf{损失、代价、目标。}
+对第 $i$ 个点，$(f[x_i,\phi]-y_i)^2$ 才是一条 loss。
+把 $I$ 条加起来（还可以再加与单个点无关的项，见 9.1 节）才是 cost。
+objective 更宽：只要是要被推上山或推下山的函数都算。
+本书后文仍常把三者当同义词；看见 ``minimize the loss'' 就按 cost 理解即可。
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily,
+  >=Stealth,
+  box/.style={
+    draw=kwline, rounded corners=2.2pt, align=center,
+    inner sep=5pt, line width=0.45pt, minimum height=1.15cm,
+    text width=2.55cm
+  }
+]
+  \node[box, fill=white] (d) {判别\\$y=f[x,\phi]$};
+  \node[box, fill=kwbg, right=2.4cm of d] (g) {生成\\$x=g[y,\phi]$};
+  \draw[kwline,->,line width=0.9pt] (d) -- node[above, font=\scriptsize] {直接预测 $y$} (g);
+\end{tikzpicture}
+\end{center}
+\notecaption{同一批 $\{x_i,y_i\}$，判别是 $x\mapsto y$，生成是 $y\mapsto x$。习题 2.3 把直线改写成 $x=\phi'_0+\phi'_1 y$ 再反解；最小二乘的误差方向变了，拟合出的线一般与~\eqref{eq:sl-linear} 不同。}
+
+\noindent\textbf{为什么现在仍以判别为主。}
+生成模型能把``车长什么样、光怎么走''写进 $g$，但反解往往难。
+现代做法是：用很宽的判别模型，再堆足够多的训练对。
+第 1 章里合成图像、写句子的那些生成模型，学的是数据本身的分布，和这里的 $x=g[y]$ 不是同一句话。
+\stopudlnotes

@@ -1,0 +1,46 @@
+% 学习笔记：欠拟合与过拟合
+\startudlnotes
+\subsection*{笔记：欠拟合和过拟合}
+\markright{欠拟合 / 过拟合}
+
+测试损失不只取决于数据齐不齐，也取决于模型族有多宽。
+直线只能画一种形状；太宽的族又能把训练点的噪声一起记住。
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily,
+  >=Stealth,
+  card/.style={
+    draw=kwline, rounded corners=2.2pt, align=center,
+    inner xsep=3pt, inner ysep=5pt, line width=0.45pt,
+    text width=3.55cm, minimum height=2.15cm
+  }
+]
+  \node[card, fill=white] (u) at (0,0) {%
+    \textbf{欠拟合}\\[0.25em]
+    模型族太窄\\
+    训练损失高，测试也高\\
+    直线硬套弯曲关系};
+  \node[card, fill=kwbg] (g) at (4.15,0) {%
+    \textbf{刚好}\\[0.25em]
+    能抓住主要趋势\\
+    训练损失低，测试也低\\
+    图~\ref{fig:ch2-fit}d 接近这一端};
+  \node[card, fill=white] (o) at (8.3,0) {%
+    \textbf{过拟合}\\[0.25em]
+    模型族太宽\\
+    训练损失很低，测试升高\\
+    记住了 peculiarities};
+\end{tikzpicture}
+\end{center}
+\notecaption{表达能力与两种失败。欠拟合是画不出真实关系；过拟合是把训练集里不典型的波动也当成关系。第 8 章谈怎么量表现，第 9 章谈正则化。}
+
+\noindent\textbf{为什么现在就讲梯度下降。}
+直线回归其实有闭式解（习题~2.2）：把 $\partial L/\partial\phi_0$ 和 $\partial L/\partial\phi_1$ 设成零就能解。
+原书仍从``下山''讲起，因为后文的浅层、深层网络既没有闭式解，参数也多到不能把损失曲面扫一遍。
+图~\ref{fig:ch2-opt} 的轨迹：随机初始化 $\to$ 沿等值线的法向迈一步 $\to$ 重算梯度，直到坡度变平。
+
+\noindent\textbf{平方的两层意思。}
+平方让``线在点上面还是下面''不再重要，偏差不会正负抵消。
+第 5 章还会说明：在高斯噪声假设下，最小二乘对应最大似然。
+\stopudlnotes

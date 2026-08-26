@@ -1,0 +1,30 @@
+\section{Supervised learning overview}
+\label{sec:sl-overview}
+
+In supervised learning, we aim to build a model that takes an input $x$ and outputs a prediction $y$. For simplicity, we assume that both the input $x$ and output $y$ are vectors of a predetermined and fixed size and that the elements of each vector are always ordered in the same way; in the Prius example above, the input $x$ would always contain the age of the car and then the mileage, in that order. This is termed \emph{structured} or \emph{tabular} data.
+
+To make the prediction, we need a model $\boldsymbol{f}[\bullet]$ that takes input $\boldsymbol{x}$ and returns $\boldsymbol{y}$, so:
+\begin{equation}
+y = f[x].
+\label{eq:sl-inference}
+\end{equation}
+
+When we compute the prediction $y$ from the input $x$, we call this \emph{inference}.
+
+The model is just a mathematical equation with a fixed form. It represents a family of different relations between the input and the output. The model also contains \emph{parameters} $\boldsymbol{\phi}$. The choice of parameters determines the particular relation between input and output, so we should really write:
+\begin{equation}
+y = f[x, \phi].
+\label{eq:sl-parameterized}
+\end{equation}
+
+When we talk about learning or training a model, we mean that we attempt to find parameters $\boldsymbol{\phi}$ that make \kw{sensible}{合理的；说得通的} output predictions from the input. We learn these parameters using a \emph{training dataset} of $I$ pairs of input and output examples $\{x_i, y_i\}$. We aim to select parameters that map each training input to its associated output as closely as possible. We quantify the degree of mismatch in this mapping with the \emph{loss}. This is a scalar value that summarizes how poorly the model predicts the training outputs from their corresponding inputs for parameters $\boldsymbol{\phi}$.
+
+We can treat the loss as a function $L[\phi]$ of these parameters. When we train the model, we are seeking parameters $\hat{\phi}$ that minimize this \emph{loss function} (\hyperref[app:argmin]{appendix A: Argmin function}):\footnote{More properly, the loss function also depends on the training data $\{x_i, y_i\}$, so we should write $L[\{x_i, y_i\}, \phi]$, but this is rather \kw{cumbersome}{繁琐的；复杂的；费事的。} cumbersome.}
+\begin{equation}
+\hat{\phi} = \operatorname*{argmin}_{\phi}\, L[\phi].
+\label{eq:sl-argmin}
+\end{equation}
+
+If the loss is small after this minimization, we have found model parameters that accurately predict the training outputs $\boldsymbol{y_i}$ from the training inputs $\boldsymbol{x_i}$.
+
+After training a model, we must now assess its performance; we run the model on separate \emph{test data} to see how well it \emph{generalizes} to examples that it didn't observe during training. If the performance is adequate, then we are ready to deploy the model.

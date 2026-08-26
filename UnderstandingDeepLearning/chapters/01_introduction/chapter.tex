@@ -1,0 +1,55 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+\emph{Artificial intelligence}, or AI, is concerned with building systems that simulate intelligent behavior. It encompasses a wide range of approaches, including those based on logic,search, and probabilistic reasoning. Machine learning is a subset of AI that learns to make decisions by fitting mathematical models to observed data. This area has seen \kw{explosive}{爆炸性的，急剧增长的} growth and is now (incorrectly) almost \kw{synonymous}{同义的，等同的} with the term AI.
+
+A \emph{deep neural network} (or deep network for short) is a type of machine learning model, and the process of fitting these models to data is referred to as deep learning. At the time of writing, deep networks are the most powerful and practical machine learning models and are often encountered in day-to-day life. It is commonplace to translate text to another language using a \emph{natural language processing} algorithm, to search for images of a given object using a \emph{computer vision} system, or to converse with a digital assistant via a \emph{speech recognition} interface. All of these applications are powered by deep learning.models and are often encountered in day-to-day life. It is commonplace to translate text to another language using a natural language processing algorithm, to search for images of a given object using a computer vision system, or to converse with a digital assistant via a speech recognition interface. All of these applications are powered by deep learning.
+
+As the title suggests, this book aims to help a reader new to this field understand
+the principles behind deep learning. The book is neither terribly theoretical (there are
+no proofs) nor extremely practical (there is almost no code). The goal is to explain the
+underlying \emph{ideas}; after consuming this volume, the reader will be able to apply deep
+learning to novel situations where there is no existing recipe for success.
+
+Machine learning methods can coarsely be divided into three areas: \kw{supervised}{监督学习：从带标签的输入/输出对中学习映射。},\kw{unsupervised}{无监督学习：只有输入、没有输出标签，目标是描述数据本身的结构。}, and \kw{reinforcement learning}{强化学习：智能体在环境中行动，通过最大化回报学习策略。}. At the time of writing, the \kw{cutting-edge}{前沿的，领先的} methods in all three areas rely on deep learning (figure~\ref{fig:ch1-overview}). This introductory chapter describes these three areas at a high level, and this \kw{taxonomy}{分类法，分类体系} is also loosely reflected in the book's organization. Whether we like it or not, deep learning is \kw{poised}{准备好的，有准备的;常构成固定搭配be poised to do sth.，表示随时准备好做某事、即将做某事} to change our world,and this change will not all be positive. Hence, this chapter also contains a brief primer on \kw{AI ethics}{人工智能伦理：讨论 AI 的偏见、可解释性、武器化、权力集中与生存风险等。}. We conclude with advice on how to make the most of this book.
+
+\begin{figure}[!ht]
+    \noindent
+    \begin{minipage}[t]{0.43\linewidth}
+    \vspace{0pt}
+    \captionsetup{
+      skip=0pt,
+      format=hang,
+      justification=justified,
+      singlelinecheck=false,
+      labelsep=quad,
+      font={small,sf},
+      labelfont={bf,sf,color=kwline},
+      textfont={sf,color=kwink}
+    }
+    \caption{Machine learning is an area of artificial intelligence that fits mathematical
+    models to observed data. It can coarsely be divided into supervised learning,
+    unsupervised learning, and reinforcement learning. Deep neural networks
+    contribute to each of these areas.}
+    \label{fig:ch1-overview}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.54\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{ch01/IntroOverview.pdf}
+    \end{minipage}
+    \end{figure}
+
+
+
+\input{chapters/01_introduction/00_paradigm_notes}
+\input{chapters/01_introduction/01_supervised_learning}
+\input{chapters/01_introduction/02_unsupervised_learning}
+\input{chapters/01_introduction/03_reinforcement_learning}
+\input{chapters/01_introduction/04_ethics}
+\input{chapters/01_introduction/05_structure_of_book}
+\input{chapters/01_introduction/06_other_books}
+\input{chapters/01_introduction/06_reading_plan_notes}
+\input{chapters/01_introduction/07_how_to_read_this_book}
+
+\udlglossary{chapters/01_introduction/glossary.tex}

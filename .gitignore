@@ -1,0 +1,19 @@
+# LaTeX 编译产物
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+*.lof
+*.lot
+main.pdf
+
+# 编辑器与杂项
+.vscode/
+.DS_Store
+texput.log

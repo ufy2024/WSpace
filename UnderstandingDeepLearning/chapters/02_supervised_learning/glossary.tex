@@ -1,0 +1,72 @@
+% 第二章生词表：旁注 \kw 的展开，按字母排列
+\section*{生词表}
+\addcontentsline{toc}{section}{生词表}
+\markright{生词表}
+
+旁注只给了短译。下面按本章词条补音标和用法；仅对生僻字或生僻读音加拼音。
+
+\begin{udlglossarybox}
+\vocabletter{A}
+\vocab{Appendix A}{əˈpendɪks eɪ}{n.}{附录 A}{本章第一次用 $\arg\min$。页边指向附录：argmin 函数与全书符号。}{}
+\vocabletter{C}
+\vocab{closed-form}{kləʊzd fɔːm}{adj.}{闭式的}{不用迭代、直接写出参数表达式。直线回归可以；深层网络一般没有。}{}
+\vocab{cost function}{kɒst ˈfʌŋkʃn}{n.}{代价函数}{更严的说法：要最小化的整体量，即~\eqref{eq:sl-ls} 的整个右端，还可以含与单个点无关的项。本书常与 loss 混用。}{}
+\vocabletter{D}
+\vocab{deploy}{dɪˈplɔɪ}{v.}{部署}{测试表现够用之后，把模型放到真实任务里用。不是再训练。}{}
+\vocab{deviation}{ˌdiːviˈeɪʃn}{n.}{偏差}{$f[x_i,\phi]$ 与 $y_i$ 的差。图~\ref{fig:ch2-fit} 里橙色虚线。平方之后正负不再抵消。}{}
+\vocab{discriminative}{dɪˈskrɪmɪnətɪv}{adj.}{判别式的}{$y=f[x,\phi]$：从测量直接预测标签或数值。本章主体；现代监督学习的主流。}{}
+\vocabletter{E}
+\vocab{expressive}{ɪkˈspresɪv}{adj.}{表达能力强的}{模型族能描述多复杂的输入输出关系。太弱会欠拟合，太强容易过拟合。}{}
+\vocabletter{G}
+\vocab{generalizes}{ˈdʒenərəlaɪzɪz}{v.}{泛化}{在训练时没见过的例子上仍然预测得好。部署前必须在测试集上检查。}{}
+\vocab{generative}{ˈdʒenərətɪv}{adj.}{生成式的}{这里特指 $x=g[y,\phi]$：把测量写成输出的函数。推断要反解。与第 1 章``生成一张图''不是同一句话。}{}
+\vocab{gradient}{ˈɡreɪdiənt}{n.}{梯度}{损失曲面上最陡的方向。下山就是沿负梯度迈一步，再重算。}{}
+\vocab{ground truth}{ɡraʊnd truːθ}{n.}{真实标注}{数据里给定的输出 $y_i$，当作对错的参照。不是模型自己的预测。}{}
+\vocabletter{I}
+\vocab{inference}{ˈɪnfərəns}{n.}{推断}{参数已定，把 $x$ 送进方程算出 $y$。不改 $\phi$。和 training 相对。}{}
+\vocab{isocontours}{ˌaɪsəʊˈkɒntʊəz}{n.}{等值线}{损失相等的 $(\phi_0,\phi_1)$ 连成的曲线。图~\ref{fig:ch2-surface}b 的灰色椭圆；下山方向与它垂直。}{}
+\vocabletter{L}
+\vocab{learn}{lɜːn}{v.}{学习}{与 train 同义：找能描述输入输出关系的参数。}{}
+\vocab{least-squares}{ˌliːst ˈskweəz}{n./adj.}{最小二乘}{用偏差平方和当损失。方向无关；第 5 章再讲它与高斯噪声、最大似然的关系。}{}
+\vocab{loss}{lɒs}{n.}{损失}{标量，概括当前参数下训练集预测有多差。更严时只指单个数据点上的那一项。}{}
+\vocab{loss function}{lɒs ˈfʌŋkʃn}{n.}{损失函数}{把参数 $\phi$ 映射成失配标量 $L[\phi]$。训练就是对它做 $\arg\min$。}{}
+\vocabletter{M}
+\vocab{manipulates}{məˈnɪpjuleɪts}{v.}{调整；操纵}{学习算法 manipulates the parameters：不断改 $\phi$，直到输入尽量预测出对应输出。}{}
+\vocab{mileage}{ˈmaɪlɪdʒ}{n.}{里程}{二手 Prius 例子里和车龄并列的输入：行驶了多少英里。不是公制公里，但中文常说里程。}{}
+\vocab{mismatch}{ˌmɪsˈmætʃ}{n.}{失配}{模型预测与真实输出对不上的程度。损失就是把 mismatch 收成一个数。}{}
+\vocab{model fitting}{ˈmɒdl ˈfɪtɪŋ}{n.}{模型拟合}{找让损失最小的参数。与 training、learning 同指一件事。}{}
+\vocabletter{N}
+\vocab{nevertheless}{ˌnevəðəˈles}{adv.}{尽管如此}{直线模型既熟悉又好画，nevertheless 仍能说明监督学习的全部要点。}{}
+\vocab{Notebook 2.1}{ˈnəʊtbʊk}{n.}{笔记本 2.1}{官网配套代码：画直线族、算最小二乘、看损失。页边在 2.2.2 节。}{}
+\vocabletter{O}
+\vocab{objective function}{əbˈdʒektɪv ˈfʌŋkʃn}{n.}{目标函数}{任何要被最大化或最小化的函数。loss / cost 都是它的子集。}{}
+\vocab{overfitting}{ˌəʊvəˈfɪtɪŋ}{n.}{过拟合}{模型太宽，把训练集里不典型的波动也学进去，测试损失反而升。}{}
+\vocabletter{P}
+\vocab{parameters}{pəˈræmɪtəz}{n.}{参数}{方程里可调的数。选定 $\phi$，就从一整个函数族里挑出一条具体关系。}{}
+\vocab{peculiarities}{pɪˌkjuːliˈærətiz}{n.}{癖性；个别细节}{statistical peculiarities of the training data：这批训练点上偶然、不典型的波动。}{僻 pì：偏，不常见。}
+\vocab{principled}{ˈprɪnsəpld}{adj.}{有原则的}{不靠``这条线看起来更贴''，而靠一个可比较的数值（损失）来决定哪组参数更好。}{}
+\vocab{prior knowledge}{ˈpraɪə ˈnɒlɪdʒ}{n.}{先验知识}{关于数据如何生成的已知结构，例如车的形状、三维几何、光的传播。可写进生成模型 $g$。}{}
+\vocab{Problems 2.1--2.2}{ˈprɒbləmz}{n.}{习题 2.1--2.2}{对 $L$ 求 $\partial L/\partial\phi_0$、$\partial L/\partial\phi_1$，再令导数为零求闭式解。}{}
+\vocab{Problem 2.3}{ˈprɒbləm}{n.}{习题 2.3}{把回归改写成 $x=\phi'_0+\phi'_1 y$，反解后再比预测是否与判别式相同。星号表示官网有答案。}{}
+\vocabletter{R}
+\vocab{regularization}{ˌreɡjələraɪˈzeɪʃn}{n.}{正则化}{第 9 章：给模型加约束，减轻过拟合，改善测试表现。}{}
+\vocab{representative}{ˌreprɪˈzentətɪv}{adj.}{有代表性的}{训练集是否覆盖真实使用时会遇到的情况。不齐，测试损失就会骗人。}{}
+\vocabletter{S}
+\vocab{sensible}{ˈsensəbl}{adj.}{合理的}{parameters that make sensible output predictions：预测说得通，不是乱跳。不是 sensitive。}{}
+\vocab{slope}{sləʊp}{n.}{斜率}{直线倾斜程度 $\phi_1$。$\phi_1>0$ 往上走，$\phi_1<0$ 往下走。}{}
+\vocab{structured}{ˈstrʌktʃəd}{adj.}{结构化的}{本章：各维含义固定、顺序固定。后文图像、句子也说 structured，指内部空间或语法结构。}{}
+\vocabletter{T}
+\vocab{tabular data}{ˈtæbjələ ˈdeɪtə}{n.}{表格数据}{一行一个样本，一列一个特征。打乱列序再训一个模型，预测应不变。}{}
+\vocab{test data}{test ˈdeɪtə}{n.}{测试数据}{训练时没见过的样本。用来估计泛化，不能再拿去调 $\phi$。}{}
+\vocab{train}{treɪn}{v.}{训练}{在训练集上调参数，使输入尽量预测出对应输出。}{}
+\vocab{training set}{ˈtreɪnɪŋ set}{n.}{训练集}{已知的输入/输出对 $\{x_i,y_i\}$，用来计算损失并更新参数。}{}
+\vocab{trumped}{trʌmpt}{v.}{被压过；被盖过}{先验带来的好处 usually trumped by 灵活判别模型加大数据。trump 是``压过对方的牌''。}{}
+\vocabletter{U}
+\vocab{underfitting}{ˌʌndəˈfɪtɪŋ}{n.}{欠拟合}{模型太简单，连训练关系都画不出来。直线硬套弯曲数据就是。}{}
+\vocab{underpinnings}{ˌʌndəˈpɪnɪŋz}{n.}{理论基础}{theoretical underpinnings of the least-squares loss：第 5 章要讲平方损失为什么合理。}{}
+\vocabletter{Y}
+\vocab{y-intercept}{waɪ ˈɪntəsept}{n.}{纵截距}{直线与 $y$ 轴的交点 $\phi_0$。$x=0$ 时的预测。}{}
+\vocabletter{中文术语}
+\vocabzh{监督四步}{}{inference / train / test / deploy}{写方程、用损失量失配、在参数里找谷底、再到测试集上看能不能部署。}
+\vocabzh{下山}{}{gradient descent}{随机初始化后沿负梯度走，直到坡度变平。直线回归不是必须，但后文复杂模型需要。}
+\end{udlglossarybox}

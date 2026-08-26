@@ -1,0 +1,55 @@
+% 学习笔记：监督流水线
+\startudlnotes
+\subsection*{笔记：监督四步}
+\markright{监督四步}
+
+原书把监督学习收成四件事：写方程、用损失量失配、在参数里找谷底、再到测试集上看泛化。
+下面按数据流向对照~\eqref{eq:sl-inference}--\eqref{eq:sl-argmin}。
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily,
+  >=Stealth,
+  box/.style={
+    draw=kwline, rounded corners=2.2pt, align=center,
+    inner xsep=3pt, inner ysep=4pt, line width=0.45pt,
+    text width=2.28cm, minimum height=1.18cm
+  },
+  pipe/.style={box, fill=kwbg},
+  data/.style={box, fill=white},
+  lab/.style={font=\scriptsize\sffamily\bfseries, text=kwline}
+]
+  \node[lab] at (4.0, 2.55) {推断（模型已经定了）};
+  \node[data] (xin) at (0.0, 1.55) {输入 $x$};
+  \node[pipe] (f) at (4.0, 1.55) {$y=f[x,\phi]$};
+  \node[data] (yout) at (8.0, 1.55) {预测 $y$};
+  \draw[kwline,->,line width=0.9pt] (xin) -- (f);
+  \draw[kwline,->,line width=0.9pt] (f) -- (yout);
+
+  \node[lab] at (4.0, 0.18) {训练（在参数里找关系）};
+  \node[data] (tr) at (0.0, -0.85) {训练集\\$\{x_i,y_i\}$};
+  \node[pipe] (L) at (4.0, -0.85) {损失 $L[\phi]$};
+  \node[pipe] (hat) at (8.0, -0.85) {$\hat\phi=\arg\min L$};
+  \draw[kwline,->,line width=0.9pt] (tr) -- (L);
+  \draw[kwline,->,line width=0.9pt] (L) -- (hat);
+
+  \node[lab] at (4.0, -2.18) {测试（没见过的数据）};
+  \node[data] (te) at (0.0, -3.18) {测试集};
+  \node[pipe] (inf) at (4.0, -3.18) {用 $\hat\phi$ 推断};
+  \node[data] (gen) at (8.0, -3.18) {是否泛化};
+  \draw[kwline,->,line width=0.9pt] (te) -- (inf);
+  \draw[kwline,->,line width=0.9pt] (inf) -- (gen);
+\end{tikzpicture}
+\end{center}
+\notecaption{监督流水线。上：参数固定时，方程只负责把 $x$ 算成 $y$。中：损失把``拟合得好不好''收成一个数，训练就是找让这个数最小的 $\phi$。下：真正要的是测试集上的表现；训练集损失小，不等于能部署。}
+
+\noindent\textbf{三个容易混的词。}
+\emph{Inference} 是算输出，不改参数。
+\emph{Training} / \emph{learning} / \emph{model fitting} 是改参数。
+\emph{Generalization} 是改完之后，对新输入还准不准。
+
+\noindent\textbf{表格数据。}
+本章先假定 $x$ 和 $y$ 长度固定、各维顺序固定。
+房价、里程这种一行一个样本的表，就是 tabular data。
+图像、句子、分子图带内部结构，后文会回到它们；先把这条直线例子走通。
+\stopudlnotes

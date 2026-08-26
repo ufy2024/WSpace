@@ -1,0 +1,25 @@
+\section{Reinforcement learning}
+\label{sec:intro-rl}
+
+The final area of machine learning is reinforcement learning. This \kw{paradigm}{范式} introduces the idea of an \kw{agent}{智能体：生活在环境中、每一步可采取行动的决策者。} which lives in a world and can perform certain actions at each time step. The actions change the state of the system but not necessarily in a \kw{deterministic}{确定性的} way. Taking an action can also produce rewards, and the goal of reinforcement learning is for the agent to learn to choose actions that lead to high rewards on average.   
+
+One complication is that the reward may occur some time after the action is taken, so associating a reward with an action is not straightforward. This is known as the
+\emph{\kw{temporal credit assignment problem}{时间信用分配：奖励往往滞后于行动，难以判断哪些行动真正导致了回报。}}. As the agent learns, it must trade off \emph{\kw{exploration}{探索：尝试新行动，看能否得到更高回报。}} and \emph{\kw{exploitation}{利用：沿用已经学会的、能带来适度回报的策略。}} of what it already knows; perhaps the agent has already learned how to receive \kw{modest rewards}{适度回报}; should it follow this strategy (exploit what it knows), or should it try different actions to see if it can improve (explore other opportunities)?
+
+\subsection{Two examples}
+\label{sec:intro-rl-examples}
+
+Consider teaching a \kw{humanoid robot}{类人机器人} to \kw{locomote}{移动}. The robot can perform a limited number of actions at a given time (moving various joints), and these change the state of the world (its pose). We might reward the robot for reaching checkpoints in an \kw{obstacle course}{障碍物课程}. To reach each checkpoint, it must perform many actions, and it's unclear which ones contributed to the reward when it is received and which were irrelevant. This is an example of the temporal credit assignment problem.
+
+A second example is learning to play chess. Again, the agent has a set of valid actions (chess moves) at any given time. However, these actions change the state of the system in a \kw{non-deterministic}{非确定性的} way; for any choice of action, the opposing player might respond with many different moves. Here, we might set up a reward structure based on capturing pieces or just have a single reward at the end of the game for winning. In the latter case, the temporal credit assignment problem is extreme; the system must learn which of the many moves it made were \kw{instrumental}{关键的} to success or failure.
+
+The exploration-exploitation trade-off is also apparent in these two examples. The robot may have discovered that it can make progress by lying on its side and pushing with one leg. This strategy will move the robot and yields rewards, but much more slowly than the optimal solution: to balance on its legs and walk. So, it faces a choice between exploiting what it already knows (how to slide along the floor \kw{awkwardly}{笨拙的}) and exploring the space of actions (which might result in much faster locomotion). Similarly, in the chess example, the agent may learn a reasonable sequence of opening moves. Should it exploit this knowledge or explore different opening sequences?
+
+It is perhaps not obvious how deep learning fits into the reinforcement learning framework. There are several possible approaches, but one technique is to use deep networks to build a mapping from the observed world state to an action. This is known as a \emph{\kw{policy network}{策略网络：用深度网络把观测到的世界状态映射为行动。}}. In the robot example, the policy network would learn a mapping from its sensor measurements to joint movements. In the chess example, the network would learn a mapping from the current state of the board to the choice of move (figure~\ref{fig:ch1-policy}).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{ch01/IntroReinforce.pdf}
+\caption{Policy networks for reinforcement learning. One way to \kw{incorporate}{包含} deep neural networks into reinforcement learning is to use them to define a mapping from the state (here position on chessboard) to the actions (possible moves). This mapping is known as a \emph{policy}.}
+\label{fig:ch1-policy}
+\end{figure}

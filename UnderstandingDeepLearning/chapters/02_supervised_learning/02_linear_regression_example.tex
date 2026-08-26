@@ -1,0 +1,174 @@
+\section{Linear regression example}
+\label{sec:sl-linear-regression}
+
+Let's now make these ideas concrete with a simple example. We consider a model $y =
+f[x, \phi]$ that predicts a single output $y$ from a single input $x$. Then we develop a loss
+function, and finally, we discuss model training.
+
+\subsection{1D linear regression model}
+\label{sec:sl-1d-linear}
+
+A 1D linear regression model describes the relationship between input $x$ and output $y$
+as a straight line:
+\begin{equation}
+\begin{aligned}
+y &= f[x, \phi] \\
+  &= \phi_0 + \phi_1 x.
+\end{aligned}
+\label{eq:sl-linear}
+\end{equation}
+
+\begin{figure}[!ht]
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\captionsetup{
+  skip=0pt,
+  format=hang,
+  justification=justified,
+  singlelinecheck=false,
+  labelsep=quad,
+  font={small,sf},
+  labelfont={bf,sf,color=kwline},
+  textfont={sf,color=kwink}
+}
+\caption{Linear regression model. For
+a given choice of parameters $\phi = [\phi_0, \phi_1]$,
+the model makes a prediction for the output
+($y$-axis) based on the input ($x$-axis).
+Different choices for the \kw{y-intercept}{纵截距：直线与 $y$ 轴的交点 $\phi_0$。}
+$\phi_0$ and the \kw{slope}{斜率：直线倾斜程度 $\phi_1$。} $\phi_1$ change these predictions
+(cyan, orange, and gray lines). The linear
+regression model (equation~\ref{eq:sl-linear}) defines a family of input/output relations
+(lines) and the parameters determine the
+member of the family (the particular
+line).}
+\label{fig:ch2-linear}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth]{ch02/SupervisedLinear.pdf}
+\end{minipage}
+\end{figure}
+
+This model has two parameters $\phi = [\phi_0, \phi_1]$, where $\phi_0$ is the $y$-intercept of the line and $\phi_1$
+is the slope. Different choices for the $y$-intercept and slope result in different relations
+between input and output (figure~\ref{fig:ch2-linear}). Hence, equation~\ref{eq:sl-linear} defines a family of possible
+input-output relations (all possible lines), and the choice of parameters determines the
+member of this family (the particular line).
+
+\subsection{Loss}
+\label{sec:sl-loss}
+
+For this model, the training dataset (figure~\ref{fig:ch2-fit}a) consists of $I$ input/output pairs $\{x_i, y_i\}$.
+Figures~\ref{fig:ch2-fit}b--d show three lines defined by three sets of parameters. The green line
+in figure~\ref{fig:ch2-fit}d describes the data more accurately than the other two since it is much
+closer to the data points. However, we need a \kw{principled}{有原则的：不靠眼力，而靠一个可比较的数。} approach for deciding which
+parameters $\phi$ are better than others. To this end, we assign a numerical value to each
+choice of parameters that quantifies the degree of mismatch between the model and the
+data. We term this value the loss; a lower loss means a better fit.
+
+The mismatch is captured by the \kw{deviation}{偏差：预测高度与真实 $y_i$ 之差。} between the model predictions $f[x_i, \phi]$
+(height of the line at $x_i$) and the \kw{ground truth}{真实标注：数据里给定的输出 $y_i$。} outputs $y_i$. These deviations are depicted
+as orange dashed lines in figures~\ref{fig:ch2-fit}b--d. We quantify the total mismatch, training error,
+or loss as the sum of the squares of these deviations for all $I$ training pairs:
+\begin{equation}
+\begin{aligned}
+L[\phi]
+&= \sum_{i=1}^{I} \bigl(f[x_i, \phi] - y_i\bigr)^2 \\
+&= \sum_{i=1}^{I} \bigl(\phi_0 + \phi_1 x_i - y_i\bigr)^2.
+\end{aligned}
+\label{eq:sl-ls}
+\end{equation}
+
+Since the best parameters minimize this expression, we call this a \kw{least-squares}{最小二乘：用偏差平方和当损失。} loss. The
+squaring operation means that the direction of the deviation (i.e., whether the line is
+above or below the data) is unimportant. There are also theoretical reasons for this
+choice which we return to in chapter~5.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{ch02/SupervisedLinearFitError.pdf}
+\caption{Linear regression training data, model, and loss. a)~The training data
+(orange points) consist of $I=12$ input/output pairs $\{x_i, y_i\}$. b--d)~Each panel
+shows the linear regression model with different parameters. Depending on the
+choice of $y$-intercept and slope parameters $\phi=[\phi_0,\phi_1]$, the model errors (orange
+dashed lines) may be larger or smaller. The loss $L$ is the sum of the squares
+of these errors. The parameters that define the lines in panels (b) and (c) have
+large losses $L=7.07$ and $L=10.28$, respectively because the models fit badly.
+The loss $L=0.20$ in panel (d) is smaller because the model fits well; in fact, this
+has the smallest loss of all possible lines, so these are the optimal parameters.}
+\label{fig:ch2-fit}
+\end{figure}
+
+The loss $L$ is a function of the parameters $\phi$; it will be larger when the model fit is
+poor (figure~\ref{fig:ch2-fit}b,c) and smaller when it is good (figure~\ref{fig:ch2-fit}d). Considered in this light,
+we term $L[\phi]$ the \kw{loss function}{损失函数：把参数映射成一个失配标量。} or \kw{cost function}{代价函数：本书常与 loss 混用；更严时指要最小化的整体量。}
+(\kw{Notebook 2.1}{笔记本 2.1：监督学习；配合本节画线、算损失。}). The goal is to find the parameters $\hat{\phi}$
+that minimize this quantity:
+\begin{equation}
+\begin{aligned}
+\hat{\phi}
+&= \operatorname*{argmin}_{\phi}\, L[\phi] \\
+&= \operatorname*{argmin}_{\phi}\,
+\sum_{i=1}^{I} \bigl(f[x_i, \phi] - y_i\bigr)^2 \\
+&= \operatorname*{argmin}_{\phi}\,
+\sum_{i=1}^{I} \bigl(\phi_0 + \phi_1 x_i - y_i\bigr)^2.
+\end{aligned}
+\label{eq:sl-ls-argmin}
+\end{equation}
+
+There are only two parameters (the $y$-intercept $\phi_0$ and slope $\phi_1$), so we can calculate
+the loss for every combination of values and visualize the loss function as a surface
+(figure~\ref{fig:ch2-surface}). The ``best'' parameters are at the minimum of this surface
+(\kw{Problems 2.1--2.2}{习题 2.1--2.2：对 $\phi_0,\phi_1$ 求导，并写出闭式解。}).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{ch02/SupervisedSurface.pdf}
+\caption{Loss function for linear regression model with the dataset in figure~\ref{fig:ch2-fit}a.
+a)~Each combination of parameters $\phi=[\phi_0,\phi_1]$ has an associated loss. The resulting
+loss function $L[\phi]$ can be visualized as a surface. The three circles represent
+the lines from figure~\ref{fig:ch2-fit}b--d. b)~The loss can also be visualized as a heatmap,
+where brighter regions represent larger losses; here we are looking straight down
+at the surface in (a) from above and gray ellipses represent \kw{isocontours}{等值线：损失相等的参数组合连成的曲线。}. The best
+fitting line (figure~\ref{fig:ch2-fit}d) has the parameters with the smallest loss (green circle).}
+\label{fig:ch2-surface}
+\end{figure}
+
+\subsection{Training}
+\label{sec:sl-training}
+
+The process of finding parameters that minimize the loss is termed \kw{model fitting}{模型拟合：找让损失最小的参数。}, training,
+or learning. The basic method is to choose the initial parameters randomly and then
+improve them by ``walking down'' the loss function until we reach the bottom (figure~\ref{fig:ch2-opt}).
+One way to do this is to measure the \kw{gradient}{梯度：损失曲面在当前点最陡的方向。} of the surface at the current position and
+take a step in the direction that is most steeply downhill. Then we repeat this process
+until the gradient is flat and we can improve no further.\footnote{This iterative approach is not actually necessary for the linear regression model. Here, it's possible to find \kw{closed-form}{闭式：不用迭代、直接写出参数表达式。} expressions for the parameters. However, this gradient descent approach works for more complex models where there is no closed-form solution and where there are too many parameters to evaluate the loss for every combination of values.}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{ch02/SupervisedOpt.pdf}
+\caption{Linear regression training. The goal is to find the $y$-intercept and slope
+parameters that correspond to the smallest loss. a)~Iterative training algorithms
+initialize the parameters randomly and then improve them by ``walking downhill''
+until no further improvement can be made. Here, we start at position 0 and move
+a certain distance downhill (perpendicular to the contours) to position 1. Then
+we re-calculate the downhill direction and move to position 2. Eventually, we
+reach the minimum of the function (position 4). b)~Each position 0--4 from panel
+(a) corresponds to a different $y$-intercept and slope and so represents a different
+line. As the loss decreases, the lines fit the data more closely.}
+\label{fig:ch2-opt}
+\end{figure}
+
+\subsection{Testing}
+\label{sec:sl-testing}
+
+Having trained the model, we want to know how it will perform in the real world. We
+do this by computing the loss on a separate set of test data. The degree to which the
+prediction accuracy generalizes to the test data depends in part on how \kw{representative}{有代表性的：训练集是否覆盖真实使用时会遇到的情况。} and complete the training data is. However, it also depends on how \kw{expressive}{表达能力：模型族能描述多复杂的输入输出关系。} the model
+is. A simple model like a line might not be able to capture the true relationship between
+input and output. This is known as \kw{underfitting}{欠拟合：模型太简单，连训练关系都画不出来。}. Conversely, a very expressive model
+may describe statistical \kw{peculiarities}{癖性；训练集里不典型的细节。} of the training data that are atypical and lead to
+unusual predictions. This is known as \kw{overfitting}{过拟合：把训练集的偶然波动也学进去，测试时反而差。}.

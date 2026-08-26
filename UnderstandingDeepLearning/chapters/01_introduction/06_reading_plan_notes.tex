@@ -1,0 +1,121 @@
+% 学习笔记：按 1.6 的书单，把本书当主干排一条可读完的路线
+\startudlnotes
+\subsection*{笔记：读书计划}
+\markright{读书计划}
+
+第~\ref{sec:intro-other-books}~节列的不是``开卷前必须读完的书单''。
+本书自洽，覆盖的是深度学习；其余书用来补数学、补广度、补代码、补本书点到为止的专题。
+第~\ref{sec:intro-structure}~节已经给了主干顺序，下面按这个顺序决定\textbf{何时打开哪一本}。
+
+\vspace{0.35em}
+\noindent\textbf{一句话。}
+先读完本书对应章节，卡住或想加深时再翻同伴书；不要并行通读 Murphy 或 Goodfellow。
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily,
+  >=Stealth,
+  box/.style={
+    draw=kwline, rounded corners=2.2pt, fill=kwbg,
+    align=left, inner xsep=6pt, inner ysep=4.5pt,
+    text width=9.95cm, line width=0.45pt
+  },
+  num/.style={
+    circle, fill=kwline, text=white,
+    font=\scriptsize\sffamily\bfseries,
+    inner sep=0.6pt, minimum size=5.2mm
+  }
+]
+\node[box] (s1) {%
+  \textbf{准备：先能读下去}\\[2pt]
+  {\scriptsize 附录 A 符号；附录 B/C 或 Deisenroth et al.\ (2020)。\\
+  概率与贝叶斯可看 Prince (2012) 对应章——与本书记号相同。}%
+};
+\node[box, below=3.6mm of s1] (s2) {%
+  \textbf{监督主干：第 2--9 章}\\[2pt]
+  {\scriptsize 浅层到深层、损失、拟合、梯度、性能与正则。\\
+  动手用 Zhang et al.\ (2023)；推导卡住再看 Goodfellow 或 Bishop。}%
+};
+\node[box, below=3.6mm of s2] (s3) {%
+  \textbf{结构与生成：第 10--18 章}\\[2pt]
+  {\scriptsize 卷积、残差、Transformer、图网络，再到四类生成模型。\\
+  视觉看 Szeliski / Torralba，图网络看 Hamilton。}%
+};
+\node[box, below=3.6mm of s3] (s4) {%
+  \textbf{强化与反思：第 19--21 章}\\[2pt]
+  {\scriptsize 第 19 章只是入口，随后读 Graesser，再读 Sutton \& Barto。\\
+  第 20--21 章跟本书即可，不必另开一本。}%
+};
+\node[num] at (s1.north west) {1};
+\node[num] at (s2.north west) {2};
+\node[num] at (s3.north west) {3};
+\node[num] at (s4.north west) {4};
+\draw[kwline,->,line width=0.85pt] (s1) -- (s2);
+\draw[kwline,->,line width=0.85pt] (s2) -- (s3);
+\draw[kwline,->,line width=0.85pt] (s3) -- (s4);
+\end{tikzpicture}
+\notecaption{四段路线。主干始终是本书；同伴书只在对应阶段打开。}
+\label{fig:ch1-reading-roadmap}
+\end{center}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}
+  >{\raggedright\sffamily\bfseries\color{kwline}}p{2.15cm}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  @{}}
+\toprule
+\textbf{\color{kwline}本书位置}
+& \textbf{\color{kwline}打开}
+& \textbf{\color{kwline}目的} \\
+\midrule
+读正文之前
+  & 附录 A；Deisenroth；Prince 概率章
+  & 符号对齐，补线代与贝叶斯 \\
+第 2--9 章
+  & D2L；卡住看 Goodfellow / Bishop
+  & 监督流水线：概念加实验 \\
+第 10--11 章
+  & Szeliski 或 Torralba
+  & 把卷积放回视觉系统 \\
+第 13 章
+  & Hamilton 2020
+  & 图网络单独成体系 \\
+第 14--18 章
+  & Goodfellow；Murphy 卷 2
+  & 生成模型是相对 2016 的更新 \\
+图模型 / GP
+  & Koller；Rasmussen
+  & 1.6 的旁支，可整本跳过 \\
+第 19 章
+  & Graesser $\to$ Sutton \& Barto
+  & 原书自己说这一章写得很浅 \\
+第 20--21 章
+  & 继续本书
+  & 双下降、grokking、伦理 \\
+\bottomrule
+\end{tabularx}\\[-0.2em]
+\notecaption{按章节打开同伴书。没列到的章，先读完本书再决定要不要外读。}
+\label{fig:ch1-reading-map}
+\end{center}
+
+\noindent\textbf{1.6 里每本书只做一件事。}
+Goodfellow (2016) 是精神前作，基础仍好，但不含近年进展。
+Murphy 是百科，用来查全景，不当教材。
+Bishop 把监督流水线里的损失、过拟合讲得很清楚。
+Prince (2012) 与本书记号相同，补概率、潜变量、图模型；视觉部分已过时。
+Deisenroth 补线代与概率；D2L（Zhang et al., 2023）补代码。
+Szeliski / Torralba 是视觉全景，Hamilton 是图网络入口。
+Koller、Rasmussen 是图模型与高斯过程，不是深度学习主线。
+Graesser 是深度 RL 的第一本，Sutton \& Barto 是定本。
+
+\vspace{0.35em}
+\noindent\textbf{不要做的事。}
+不要等 Murphy 两卷读完再开始本书。
+不要用 Goodfellow (2016) 替换本书：生成模型与 Transformer 应以本书为准。
+不要把 Koller、Rasmussen 插进主线。
+第~\ref{sec:intro-how-to-read}~节的笔记、习题和网站笔记本，比再开一本新书更优先。
+\stopudlnotes

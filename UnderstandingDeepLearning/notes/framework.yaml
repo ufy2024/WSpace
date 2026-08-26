@@ -1,0 +1,278 @@
+# Understanding Deep Learning — 内容数据框架
+# 对应《Understanding Deep Learning》(Simon J.D. Prince) 全书目录
+
+book: Understanding Deep Learning
+scope: full_book
+parts:
+  - id: supervised_pipeline
+    title: Supervised learning pipeline
+    chapters:
+      - id: ch01
+        file: chapters/01_introduction/chapter.tex
+        title: Introduction
+        sections:
+          - Supervised learning
+          - Unsupervised learning
+          - Reinforcement learning
+          - Ethics
+          - Structure of book
+          - Other books
+          - How to read this book
+      - id: ch02
+        file: chapters/02_supervised_learning/chapter.tex
+        title: Supervised learning
+        sections:
+          - Supervised learning overview
+          - Linear regression example
+          - Summary
+      - id: ch03
+        file: chapters/03_shallow_neural_networks/chapter.tex
+        title: Shallow neural networks
+        sections:
+          - Neural network example
+          - Universal approximation theorem
+          - Multivariate inputs and outputs
+          - Shallow neural networks: general case
+          - Terminology
+          - Summary
+      - id: ch04
+        file: chapters/04_deep_neural_networks/chapter.tex
+        title: Deep neural networks
+        sections:
+          - Composing neural networks
+          - From composing networks to deep networks
+          - Deep neural networks
+          - Matrix notation
+          - Shallow vs. deep neural networks
+          - Summary
+      - id: ch05
+        file: chapters/05_loss_functions/chapter.tex
+        title: Loss functions
+        sections:
+          - Maximum likelihood
+          - Recipe for constructing loss functions
+          - Example 1: univariate regression
+          - Example 2: binary classification
+          - Example 3: multiclass classification
+          - Multiple outputs
+          - Cross-entropy loss
+          - Summary
+      - id: ch06
+        file: chapters/06_fitting_models/chapter.tex
+        title: Fitting models
+        sections:
+          - Gradient descent
+          - Stochastic gradient descent
+          - Momentum
+          - Adam
+          - Training algorithm hyperparameters
+          - Summary
+      - id: ch07
+        file: chapters/07_gradients_and_initialization/chapter.tex
+        title: Gradients and initialization
+        sections:
+          - Problem definitions
+          - Computing derivatives
+          - Toy example
+          - Backpropagation algorithm
+          - Parameter initialization
+          - Example training code
+          - Summary
+      - id: ch08
+        file: chapters/08_measuring_performance/chapter.tex
+        title: Measuring performance
+        sections:
+          - Training a simple model
+          - Sources of error
+          - Reducing error
+          - Double descent
+          - Choosing hyperparameters
+          - Summary
+      - id: ch09
+        file: chapters/09_regularization/chapter.tex
+        title: Regularization
+        sections:
+          - Explicit regularization
+          - Implicit regularization
+          - Heuristics to improve performance
+          - Summary
+  - id: architectures
+    title: Architectures
+    chapters:
+      - id: ch10
+        file: chapters/10_convolutional_networks/chapter.tex
+        title: Convolutional networks
+        sections:
+          - Invariance and equivariance
+          - Convolutional networks for 1D inputs
+          - Convolutional networks for 2D inputs
+          - Downsampling and upsampling
+          - Applications
+          - Summary
+      - id: ch11
+        file: chapters/11_residual_networks/chapter.tex
+        title: Residual networks
+        sections:
+          - Sequential processing
+          - Residual connections and residual blocks
+          - Exploding gradients in residual networks
+          - Batch normalization
+          - Common residual architectures
+          - Why do nets with residual connections perform so well?
+          - Summary
+      - id: ch12
+        file: chapters/12_transformers/chapter.tex
+        title: Transformers
+        sections:
+          - Processing text data
+          - Dot-product self-attention
+          - Extensions to dot-product self-attention
+          - Transformers
+          - Transformers for natural language processing
+          - Encoder model example: BERT
+          - Decoder model example: GPT3
+          - Encoder-decoder model example: machine translation
+          - Transformers for long sequences
+          - Transformers for images
+          - Summary
+      - id: ch13
+        file: chapters/13_graph_neural_networks/chapter.tex
+        title: Graph neural networks
+        sections:
+          - What is a graph?
+          - Graph representation
+          - Graph neural networks, tasks, and loss functions
+          - Graph convolutional networks
+          - Example: graph classification
+          - Inductive vs. transductive models
+          - Example: node classification
+          - Layers for graph convolutional networks
+          - Edge graphs
+          - Summary
+  - id: unsupervised
+    title: Unsupervised learning
+    chapters:
+      - id: ch14
+        file: chapters/14_unsupervised_learning/chapter.tex
+        title: Unsupervised learning
+        sections:
+          - Taxonomy of unsupervised learning models
+          - What makes a good generative model?
+          - Quantifying performance
+          - Summary
+      - id: ch15
+        file: chapters/15_gans/chapter.tex
+        title: Generative Adversarial Networks
+        sections:
+          - Discrimination as a signal
+          - Improving stability
+          - Progressive growing, minibatch discrimination, and truncation
+          - Conditional generation
+          - Image translation
+          - StyleGAN
+          - Summary
+      - id: ch16
+        file: chapters/16_normalizing_flows/chapter.tex
+        title: Normalizing flows
+        sections:
+          - 1D example
+          - General case
+          - Invertible network layers
+          - Multi-scale flows
+          - Applications
+          - Summary
+      - id: ch17
+        file: chapters/17_variational_autoencoders/chapter.tex
+        title: Variational autoencoders
+        sections:
+          - Latent variable models
+          - Nonlinear latent variable model
+          - Training
+          - ELBO properties
+          - Variational approximation
+          - The variational autoencoder
+          - The reparameterization trick
+          - Applications
+          - Summary
+      - id: ch18
+        file: chapters/18_diffusion_models/chapter.tex
+        title: Diffusion models
+        sections:
+          - Overview
+          - Encoder (forward process)
+          - Decoder model (reverse process)
+          - Training
+          - Reparameterization of loss function
+          - Implementation
+          - Summary
+  - id: reinforcement
+    title: Reinforcement learning
+    chapters:
+      - id: ch19
+        file: chapters/19_reinforcement_learning/chapter.tex
+        title: Reinforcement learning
+        sections:
+          - Markov decision processes, returns, and policies
+          - Expected return
+          - Tabular reinforcement learning
+          - Fitted Q-learning
+          - Policy gradient methods
+          - Actor-critic methods
+          - Offline reinforcement learning
+          - Summary
+  - id: understanding_ethics
+    title: Understanding and ethics
+    chapters:
+      - id: ch20
+        file: chapters/20_why_deep_learning_works/chapter.tex
+        title: Why does deep learning work?
+        sections:
+          - The case against deep learning
+          - Factors that influence fitting performance
+          - Properties of loss functions
+          - Factors that determine generalization
+          - Do we need so many parameters?
+          - Do networks have to be deep?
+          - Summary
+      - id: ch21
+        file: chapters/21_deep_learning_and_ethics/chapter.tex
+        title: Deep learning and ethics
+        sections:
+          - Value alignment
+          - Intentional misuse
+          - Other social, ethical, and professional issues
+          - Case study
+          - The value-free ideal of science
+          - Responsible AI research as a collective action problem
+          - Ways forward
+          - Summary
+  - id: appendices
+    title: Appendices
+    chapters:
+      - id: appA
+        file: chapters/A_notation/chapter.tex
+        title: Notation
+      - id: appB
+        file: chapters/B_mathematics/chapter.tex
+        title: Mathematics
+        sections:
+          - Functions
+          - Binomial coefficients
+          - Vector, matrices, and tensors
+          - Special types of matrix
+          - Matrix calculus
+      - id: appC
+        file: chapters/C_probability/chapter.tex
+        title: Probability
+        sections:
+          - Random variables and probability distributions
+          - Expectation
+          - Normal probability distribution
+          - Sampling
+          - Distances between probability distributions
+
+assets:
+  figures: figures/
+  tables: tables/
+  code: code/
+  notes: notes/

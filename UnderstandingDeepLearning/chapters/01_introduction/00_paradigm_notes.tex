@@ -1,0 +1,195 @@
+% 学习笔记：补全原书三分法之外的自监督、半监督，并对照数据流向
+\startudlnotes
+\subsection*{笔记：五种机器学习范式}
+\markright{五种机器学习范式}
+
+原书把机器学习粗分为监督、无监督和强化学习三块。
+当代实践里还常单独拿出 \kw{自监督学习}{Self-supervised learning：用数据自身构造伪标签，如掩码预测、下一词预测。} 和 \kw{半监督学习}{Semi-supervised learning：少量有标签 + 大量无标签。}。
+下面用总览、对照和流向，把五种主流范式放在一起看。
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily,
+  card/.style={
+    draw=kwline, rounded corners=2.2pt, align=center,
+    inner xsep=2.4pt, inner ysep=3pt, text width=2.16cm,
+    minimum height=1.62cm, fill=kwbg, line width=0.45pt
+  }
+]
+\node[
+  draw=kwline, rounded corners=2.2pt, fill=kwline, text=white,
+  font=\small\sffamily\bfseries, inner sep=4.2pt,
+  minimum width=11.55cm, align=center
+] (title) {机器学习的主要范式};
+
+\foreach \name/\zh/\en/\hint/\x in {
+  sup/监督学习/Supervised/全靠人工教/-4.56,
+  self/自监督学习/Self-supervised/数据自己教/-2.28,
+  semi/半监督学习/Semi-supervised/少量带答案/0,
+  unsup/无监督学习/Unsupervised/只看数据结构/2.28,
+  rl/强化学习/Reinforcement/试错得奖励/4.56
+} {
+  \node[card] (\name) at ([xshift=\x cm,yshift=-16.8mm]title.south) {%
+    \textbf{\zh}\\[1pt]
+    {\fontsize{6.1pt}{7.2pt}\selectfont\color{kwline}\mbox{\en}}\\[1.5pt]
+    {\scriptsize\hint}%
+  };
+}
+\end{tikzpicture}
+\notecaption{五种主流范式。原书图~\ref{fig:ch1-overview} 覆盖监督、无监督与强化；自监督与半监督是当代常用的补充划分。}
+\label{fig:ch1-five-paradigms}
+\end{center}
+
+\noindent\textbf{核心区别。}
+导师（数据与标签）不同，学到的东西也不同：
+
+\vspace{0.4em}
+\noindent
+\begin{tikzpicture}[
+  font=\footnotesize,
+  header/.style={
+    font=\footnotesize\sffamily\bfseries, text=kwline,
+    anchor=west, inner sep=0pt
+  },
+  badge/.style={
+    text=white, font=\footnotesize\sffamily\bfseries,
+    fill=kwline, rounded corners=1.8pt,
+    text width=2.02cm, align=center,
+    minimum height=1.16cm, inner sep=2.4pt, anchor=west
+  },
+  cell/.style={
+    anchor=west, align=left, inner sep=0pt,
+    font=\footnotesize
+  }
+]
+  \def\xbadge{0.10}
+  \def\xrole{2.38}
+  \def\xproc{5.78}
+  \def\xout{9.78}
+  \def\rowsep{1.40}
+
+  \fill[kwline!14, rounded corners=1.8pt]
+    (2.22, 0.78) rectangle (12.88, 1.28);
+  \node[header] at (\xrole, 1.03) {导师};
+  \node[header] at (\xproc, 1.03) {过程};
+  \node[header] at (\xout, 1.03) {输出};
+
+  \foreach \i/\title/\role/\roledet/\proc/\procdet/\out/\outdet in {
+    0/监督学习/刷题/全套题目 + 标准答案/反复练习/做到会做同类题/精准预测/图里是不是猫,
+    1/自监督学习/拼图/挖一块，自己猜/掩码补全/靠上下文填缺口/通用表示/GPT、大视觉,
+    2/半监督学习/举一反三/大约 $1\%$ 有答案/以少推多/其余按相似度推断/低成本分类/影像、缺陷检测,
+    3/无监督学习/整理/完全没有答案/按结构分堆/颜色、形状归类/发现结构/分群、降维,
+    4/强化学习/通关/没有答案，只有加减分/试错改进/赢加分、输扣分/决策控制/驾驶、AlphaGo
+  } {
+    \pgfmathsetmacro{\yy}{-\i*\rowsep}
+    \ifodd\i
+      \fill[white, rounded corners=2.4pt]
+        (0,{\yy+0.61}) rectangle (12.88,{\yy-0.61});
+      \draw[kwline!22, rounded corners=2.4pt]
+        (0,{\yy+0.61}) rectangle (12.88,{\yy-0.61});
+    \else
+      \fill[kwbg, rounded corners=2.4pt]
+        (0,{\yy+0.61}) rectangle (12.88,{\yy-0.61});
+    \fi
+    \node[badge] at (\xbadge,\yy) {\title};
+    \node[cell] at (\xrole,\yy) {{\sffamily\bfseries\role}\\[1.6pt]{\scriptsize\color{kwink}\roledet}};
+    \node[cell] at (\xproc,\yy) {{\sffamily\bfseries\proc}\\[1.6pt]{\scriptsize\color{kwink}\procdet}};
+    \node[cell] at (\xout,\yy) {{\sffamily\bfseries\out}\\[1.6pt]{\scriptsize\color{kwink}\outdet}};
+  }
+\end{tikzpicture}
+
+\Needspace{11cm}
+\vspace{0.7em}
+\noindent\textbf{数据如何被使用。}
+同一批无标签数据，走不同训练机制，会得到完全不同的结果：
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\scriptsize\sffamily,
+  >=Stealth,
+  colh/.style={font=\footnotesize\sffamily\bfseries, text=kwline, anchor=south},
+  box/.style={
+    draw=kwline, rounded corners=2pt, align=center,
+    inner sep=3pt, line width=0.4pt, minimum height=1.02cm
+  }
+]
+\node[colh] at (1.45, 0.72) {输入数据};
+\node[colh] at (5.85, 0.72) {训练机制};
+\node[colh] at (10.15, 0.72) {最终效果};
+
+\foreach \i/\mech/\eff in {
+  1/{拟合 $X\to Y$ 的映射}/{精准分类 / 回归（监督）},
+  2/{掩码一部分，再预测被挖掉的部分}/{通用知识，再微调（自监督）},
+  3/{极少标签 + 海量无标签结构}/{低成本分类（半监督）},
+  4/{只找几何距离 / 统计聚集}/{聚类与分群（无监督）},
+  5/{试错调整动作策略（policy）}/{智能体控制（强化）}
+} {
+  \pgfmathsetmacro{\yy}{(1-\i)*1.22}
+  \node[box, fill=kwbg, text width=3.42cm] (m\i) at (5.85,\yy) {\mech};
+  \node[box, fill=white, text width=3.22cm] (o\i) at (10.15,\yy) {\eff};
+  \draw[kwline,->] (m\i.east) -- (o\i.west);
+}
+
+\node[box, fill=white, text width=2.48cm] (lab) at (1.45,0) {带标签 $(X,Y)$};
+\node[box, fill=white, text width=2.48cm, minimum height=3.46cm]
+  (unlab) at (1.45,-2.44) {无标签 $(X)$\\[2pt]{\scriptsize 同一批数据，三条路}};
+\node[box, fill=white, text width=2.48cm] (env) at (1.45,-4.88) {环境交互\\得分 / 惩罚};
+
+\draw[kwline,->] (lab.east) -- (m1.west);
+\draw[kwline,->] (unlab.east |- m2.west) -- (m2.west);
+\draw[kwline,->] (unlab.east |- m3.west) -- (m3.west);
+\draw[kwline,->] (unlab.east |- m4.west) -- (m4.west);
+\draw[kwline,->] (env.east) -- (m5.west);
+\end{tikzpicture}
+\notecaption{数据流向：标签、无标签和环境反馈分别对应不同的训练机制与产物。}
+\label{fig:ch1-data-flow}
+\end{center}
+
+\noindent\textbf{现代大模型如何组合这些范式。}
+像 ChatGPT 这类系统通常不是只用一种范式，而是三阶段接力：
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\scriptsize\sffamily,
+  >=Stealth,
+  stage/.style={
+    draw=kwline, rounded corners=2.4pt, fill=kwbg,
+    align=center, inner sep=5pt, text width=3.28cm,
+    minimum height=2.28cm, line width=0.45pt
+  },
+  badge/.style={
+    circle, fill=kwline, text=white,
+    font=\scriptsize\sffamily\bfseries,
+    inner sep=1.2pt, minimum size=4.5mm
+  }
+]
+\node[stage] (s1) {%
+  \textbf{自监督预训练}\\[3pt]
+  海量无标注文本\\
+  预测下一个 token\\[4pt]
+  {\color{kwline}\textbf{学到世界知识}}%
+};
+\node[stage, right=8mm of s1] (s2) {%
+  \textbf{监督微调 SFT}\\[3pt]
+  少量高质量问答对\\
+  按指令组织回答\\[4pt]
+  {\color{kwline}\textbf{学会听懂人话}}%
+};
+\node[stage, right=8mm of s2] (s3) {%
+  \textbf{强化学习 RLHF}\\[3pt]
+  人类打分作奖励\\
+  偏好更安全、有用的回答\\[4pt]
+  {\color{kwline}\textbf{符合人类偏好}}%
+};
+\node[badge] at (s1.north west) {1};
+\node[badge] at (s2.north west) {2};
+\node[badge] at (s3.north west) {3};
+\draw[kwline,->,line width=0.9pt] (s1) -- (s2);
+\draw[kwline,->,line width=0.9pt] (s2) -- (s3);
+\end{tikzpicture}
+\notecaption{大模型常见组合：自监督预训练 $\to$ 监督微调（SFT） $\to$ 基于人类反馈的强化学习（RLHF）。}
+\label{fig:ch1-llm-pipeline}
+\end{center}
+
+读后面各节时，可以把原书的监督 / 无监督 / 强化，对应到对照表的第一、第四、第五行；自监督和半监督则是在``无标签数据也能用''这一点上，对原书图~\ref{fig:ch1-overview} 的补充。
+\stopudlnotes

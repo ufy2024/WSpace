@@ -1,0 +1,78 @@
+% 学习笔记：图 1.7 inpainting 的概念对照
+\startudlnotes
+\subsection*{笔记：Painting、Inpainting 与 Outpainting}
+\markright{Painting / Inpainting / Outpainting}
+
+图~\ref{fig:ch1-inpaint} 做的是 \kw{inpainting}{内补：在已有图像内部填补缺口，缺口外的像素必须保持不变。}。
+它和 \kw{outpainting}{外扩：把画布向外延伸，原图像素保持不变，只生成四周新内容。}、
+以及更一般的 \kw{painting}{整幅绘制：从空白画布或文本提示生成整张图，没有必须保留的像素。}
+是同一件事的三种约束：都在``画''像素，差别只是\textbf{已知区域在哪里}。
+
+\vspace{0.35em}
+\noindent\textbf{用论文图直接看三种约束。}
+每一行都是同一类操作：箭头左边是已知，青绿标出的是模型新画的像素。
+
+\begin{center}
+\includegraphics[width=\linewidth]{ch01/notes/paint_trio.pdf}
+\notecaption{一眼对照。Painting：空白$\to$整张都是新的（Karras et al., 2020b）。
+Inpainting：只重画洞（青绿），洞外必须等于原图（Saharia et al., 2022a，即图~\ref{fig:ch1-inpaint}）。
+Outpainting：中间小图不动，左右青绿区域是外扩出来的（同文 Fig.~2）。}
+\label{fig:ch1-paint-three}
+\end{center}
+
+\noindent\textbf{关系。}
+三者都是条件生成：模型按约束合成像素。
+\kw{Painting}{广义上就是``画图''：不规定必须保留哪一块像素。} 是最松的约束，只靠提示或类别生成整张图。
+Inpainting 和 outpainting 都在 painting 上加了\textbf{像素级约束}，只是约束的几何方向相反：一个补内部，一个延外部。
+图~\ref{fig:ch1-text-cond} 的文本续写，也可以看成一维的 outpainting。
+
+\vspace{0.35em}
+\noindent\textbf{对照。}
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  header/.style={
+    font=\footnotesize\sffamily\bfseries, text=kwline,
+    anchor=west, inner sep=0pt
+  },
+  badge/.style={
+    text=white, font=\scriptsize\sffamily\bfseries,
+    fill=kwline, rounded corners=1.8pt,
+    text width=2.15cm, align=center,
+    minimum height=1.08cm, inner sep=2.2pt, anchor=west
+  },
+  cell/.style={
+    anchor=west, align=left, inner sep=0pt, font=\footnotesize
+  }
+]
+  \def\xbadge{0.08}
+  \def\xkeep{2.48}
+  \def\xgen{6.05}
+  \def\xex{9.42}
+  \def\rowsep{1.28}
+
+  \fill[kwline!14, rounded corners=1.8pt]
+    (2.32, 0.72) rectangle (12.55, 1.20);
+  \node[header] at (\xkeep, 0.96) {必须保留};
+  \node[header] at (\xgen, 0.96) {要生成的部分};
+  \node[header] at (\xex, 0.96) {直觉};
+
+  \foreach \i/\title/\keep/\gen/\ex in {
+    0/Painting/无（空白画布）/整张图/对着空画布作画,
+    1/Inpainting/缺口以外的原图像素/内部破洞/修补被挡住的人脸,
+    2/Outpainting/已有整张原图/画布外侧一圈/把照片裁切后再外扩
+  } {
+    \pgfmathsetmacro{\yy}{-0.18-\i*\rowsep}
+    \node[badge] at (\xbadge, \yy) {\title};
+    \node[cell] at (\xkeep, \yy) {\keep};
+    \node[cell] at (\xgen, \yy) {\gen};
+    \node[cell] at (\xex, \yy) {\ex};
+  }
+\end{tikzpicture}
+\notecaption{三者的差别不在模型类型，而在约束放在画布的哪一侧。}
+\label{fig:ch1-paint-compare}
+\end{center}
+
+读图~\ref{fig:ch1-inpaint} 时可以这样记：中间那张白斑是 mask，模型只重画 mask 里的像素，其余必须与左图一致。若把 mask 改成画布外一圈，同一套生成模型就变成 outpainting。
+\stopudlnotes

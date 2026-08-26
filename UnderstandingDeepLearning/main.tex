@@ -1,0 +1,516 @@
+\documentclass[12pt,a4paper,openany]{ctexbook}
+
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx,array}
+\usepackage{needspace}
+\usepackage[section]{placeins}
+% 笔记与原书正文隔离：先排完浮动图，再进入 / 离开笔记
+\newcommand{\startudlnotes}{\par\FloatBarrier\Needspace{8em}\begin{udlnotesbox}}
+\newcommand{\stopudlnotes}{\end{udlnotesbox}\par\FloatBarrier}
+% 图尽量跟正文，且不跨节 / 小节
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.72}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.72}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\makeatletter
+\def\fps@figure{ht}
+\AtBeginDocument{%
+  \expandafter\renewcommand\expandafter\subsection\expandafter{%
+    \expandafter\@fb@secFB\subsection}%
+  \expandafter\renewcommand\expandafter\chapter\expandafter{%
+    \expandafter\@fb@secFB\chapter}%
+}
+\makeatother
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{amsmath,amssymb}
+\usepackage{bm} % 希腊字母等：\boldsymbol{\phi} / \bm{\phi} 才能真正加粗
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{xcolor}
+% 左右页边都留旁注位，正文与旁注保持空隙
+\usepackage[
+  a4paper,
+  inner=3.9cm,
+  outer=3.9cm,
+  top=2.54cm,
+  bottom=2.54cm,
+  marginparwidth=2.3cm,
+  marginparsep=0.5cm
+]{geometry}
+\usepackage{zref-savepos,zref-abspage}
+\usepackage{perpage}
+
+\graphicspath{{figures/}}
+
+\definecolor{kwline}{HTML}{0F766E}
+\definecolor{kwbg}{HTML}{F0FDFA}
+\definecolor{kwink}{HTML}{334155}
+
+\usepackage[skins,breakable]{tcolorbox}
+\newtcolorbox{udlnotesbox}{
+  enhanced,
+  breakable,
+  colback=kwbg,
+  colframe=kwline,
+  boxrule=0pt,
+  frame hidden,
+  borderline={0.7pt}{0pt}{kwline,dashed},
+  sharp corners,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=10pt,
+  after skip=12pt,
+  toprule at break=0pt,
+  bottomrule at break=0pt,
+}
+\newtcolorbox{udlglossarybox}{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=kwline,
+  boxrule=0pt,
+  frame hidden,
+  borderline west={2.4pt}{0pt}{kwline},
+  sharp corners,
+  left=10pt,
+  right=6pt,
+  top=4pt,
+  bottom=8pt,
+  before skip=8pt,
+  after skip=10pt,
+  toprule at break=0pt,
+  bottomrule at break=0pt,
+}
+
+\newfontfamily\ipafont{Charis SIL}[Ligatures=TeX,Scale=0.92]
+
+\newcommand{\vocabletter}[1]{%
+  \par\addvspace{0.85em}%
+  {\sffamily\large\bfseries\color{kwline}#1}\par
+  \nobreak\addvspace{0.2em}%
+}
+
+% #1 词条  #2 音标  #3 词性  #4 简译  #5 详解  #6 难字拼音（可空）
+\newcommand{\vocab}[6]{%
+  \par\addvspace{0.48em}%
+  \noindent
+  {\sffamily\bfseries\color{kwline}#1}%
+  \if\relax\detokenize{#2}\relax\else
+    \nobreak\ {\ipafont\small\color{kwink}/#2/}%
+  \fi
+  \if\relax\detokenize{#3}\relax\else
+    \nobreak\ {\sffamily\footnotesize\color{kwink}#3}%
+  \fi
+  \par\nobreak\vspace{0.12em}%
+  {\small
+    \textbf{#4}%
+    \if\relax\detokenize{#5}\relax\else\ #5\fi
+    \par
+    \if\relax\detokenize{#6}\relax\else
+      {\color{kwink}\sffamily\footnotesize 生僻字\quad #6}\par
+    \fi
+  }%
+}
+
+\newcommand{\vocabzh}[4]{%
+  % #1 中文词  #2 拼音（仅生僻字才填）  #3 英文  #4 解释
+  \par\addvspace{0.48em}%
+  \noindent{\sffamily\bfseries\color{kwline}#1}%
+  \if\relax\detokenize{#2}\relax\else
+    \nobreak\ {\sffamily\small\color{kwink}#2}%
+  \fi
+  \nobreak\ {\ipafont\small\color{kwink}(#3)}\par
+  \nobreak\vspace{0.12em}%
+  {\small #4\par}%
+}
+
+% 章末生词表：文件存在才读入
+\newcommand{\udlglossary}[1]{%
+  \IfFileExists{#1}{%
+    \par\FloatBarrier
+    \input{#1}%
+  }{}%
+}
+
+\setlength{\marginparpush}{2pt}
+\hyphenation{rev-o-lu-tion-ized dra-mat-i-cally ar-chi-tec-tures re-in-force-ment pa-ram-e-ters ap-pen-di-ces gen-er-a-tive}
+
+\makeatletter
+\newcounter{kwid}
+\newcounter{kwnote}
+\MakePerPage{kwnote}
+\newcount\kw@lastpage
+\kw@lastpage=-1
+\newsavebox{\kw@box}
+\newlength{\kw@cury}
+\newlength{\kw@lasty}
+\newlength{\kw@gap}
+\newlength{\kw@ht}
+\newlength{\kw@lblock}
+\newlength{\kw@rblock}
+\newlength{\kw@boxht}
+\newlength{\kw@push}
+\newlength{\kw@ymin}
+\newlength{\kw@maxdown}
+\newlength{\kw@lybot}
+\newlength{\kw@lytop}
+\newlength{\kw@rybot}
+\newlength{\kw@rytop}
+\newlength{\kw@newbot}
+\newlength{\kw@newtop}
+\setlength{\kw@lasty}{0pt}
+\setlength{\kw@lblock}{0pt}
+\setlength{\kw@rblock}{0pt}
+\setlength{\kw@lytop}{0pt}
+\setlength{\kw@rytop}{0pt}
+
+\newcommand{\kwnotebox}[3]{%
+  \setlength{\fboxsep}{2.4pt}%
+  \setlength{\fboxrule}{0.35pt}%
+  \begin{minipage}[t]{\marginparwidth}
+    \raggedright
+    {\fontsize{6.5pt}{7.8pt}\selectfont\color{kwline}\textbf{#1}}\par
+    \nointerlineskip
+    \vspace{0.3pt}%
+    \fcolorbox{kwline}{kwbg}{%
+      \parbox[t]{\dimexpr\marginparwidth-2\fboxsep-2\fboxrule\relax}{%
+        \raggedright\sloppy
+        \setlength{\parindent}{0pt}%
+        \setlength{\parskip}{0pt}%
+        \setlength{\lineskiplimit}{-\maxdimen}%
+        \setlength{\baselineskip}{7.8pt}%
+        \setlength{\emergencystretch}{3em}%
+        \hyphenpenalty=0
+        \exhyphenpenalty=0
+        {\fontsize{6.5pt}{7.8pt}\selectfont\color{kwline}\textbf{#2}}\par
+        \vspace{0.8pt}%
+        {\fontsize{6.5pt}{7.8pt}\selectfont\color{kwink}#3}%
+      }%
+    }%
+  \end{minipage}%
+}
+
+\newcommand{\kw@put}[3]{% #1=编号 #2=L/R #3=位移（正下负上）
+  \vadjust{%
+    \vbox to 0pt{%
+      \vskip#3\relax
+      \noindent
+      \ifx#2L%
+        \llap{\copy\csname kwb@#1\endcsname\hspace{\marginparsep}}%
+      \else
+        \rlap{\hspace{\linewidth}\hspace{\marginparsep}\copy\csname kwb@#1\endcsname}%
+      \fi
+      \vss
+    }%
+  }%
+}
+% 贴住版心下沿，避免画出页面；若与同侧已有旁注重叠则叠到上方
+\newcommand{\kw@limitpush}[1]{% #1=L/R
+  \ifnum\zref@extractdefault{kw:\thekwid}{posy}{0}>0
+    \setlength{\kw@ymin}{\dimexpr\Gm@bmargin+2pt\relax}%
+    \setlength{\kw@maxdown}{\dimexpr\kw@cury-\kw@ymin-\kw@boxht-8pt\relax}%
+    \ifdim\kw@push>\kw@maxdown
+      \setlength{\kw@push}{\kw@maxdown}%
+    \fi
+    \setlength{\kw@newtop}{\dimexpr\kw@cury-\kw@push\relax}%
+    \setlength{\kw@newbot}{\dimexpr\kw@newtop-\kw@boxht\relax}%
+    \ifx#1L%
+      \ifdim\kw@lytop>0pt
+        \ifdim\kw@newbot<\kw@lytop
+          \ifdim\kw@newtop>\kw@lybot
+            \setlength{\kw@push}{\dimexpr\kw@cury-\kw@lytop-\marginparpush-\kw@boxht\relax}%
+          \fi
+        \fi
+      \fi
+    \else
+      \ifdim\kw@rytop>0pt
+        \ifdim\kw@newbot<\kw@rytop
+          \ifdim\kw@newtop>\kw@rybot
+            \setlength{\kw@push}{\dimexpr\kw@cury-\kw@rytop-\marginparpush-\kw@boxht\relax}%
+          \fi
+        \fi
+      \fi
+    \fi
+    \setlength{\kw@newtop}{\dimexpr\kw@cury-\kw@push\relax}%
+    \setlength{\kw@newbot}{\dimexpr\kw@newtop-\kw@boxht\relax}%
+  \fi
+}
+\newcommand{\kw@markside}[1]{%
+  \ifnum\zref@extractdefault{kw:\thekwid}{posy}{0}>0
+    \ifx#1L%
+      \setlength{\kw@lytop}{\kw@newtop}%
+      \setlength{\kw@lybot}{\kw@newbot}%
+    \else
+      \setlength{\kw@rytop}{\kw@newtop}%
+      \setlength{\kw@rybot}{\kw@newbot}%
+    \fi
+  \fi
+}
+% 比较左右还需下推的距离，选更近的一侧；同侧不重叠
+% 必须稳健：图题/目录等移动参数里直接展开会弄坏 \csname
+\newcommand{\kw@impl}[2]{%
+  \stepcounter{kwid}%
+  \stepcounter{kwnote}%
+  \zsavepos{kw:\thekwid}%
+  \nobreak\hspace{0pt}%  whatsit 之后恢复断词，避免 \kw 词把行撑破
+  \@ifundefined{kwb@\thekwid}{\expandafter\newbox\csname kwb@\thekwid\endcsname}{}%
+  \global\setbox\csname kwb@\thekwid\endcsname=\hbox{\kwnotebox{\thekwnote}{#1}{#2}}%
+  \setlength{\kw@boxht}{\dimexpr\ht\csname kwb@\thekwid\endcsname+\dp\csname kwb@\thekwid\endcsname\relax}%
+  \setlength{\kw@ht}{\dimexpr\kw@boxht+\marginparpush\relax}%
+  \ifdim\kw@ht<20pt \setlength{\kw@ht}{30pt}\fi
+  \setlength{\kw@gap}{0pt}%
+  \ifnum\zref@extractdefault{kw:\thekwid}{posy}{0}>0
+    \setlength{\kw@cury}{\zposy{kw:\thekwid}sp}%
+    \ifnum\zref@extractdefault{kw:\thekwid}{abspage}{0}=\kw@lastpage\else
+      \kw@lastpage=\zref@extractdefault{kw:\thekwid}{abspage}{0}%
+      \setlength{\kw@lblock}{0pt}%
+      \setlength{\kw@rblock}{0pt}%
+      \setlength{\kw@lasty}{0pt}%
+      \setlength{\kw@lytop}{0pt}%
+      \setlength{\kw@rytop}{0pt}%
+    \fi
+    \ifdim\kw@lasty>0pt
+      \ifdim\kw@cury>\dimexpr\kw@lasty+80pt\relax
+        \setlength{\kw@lblock}{0pt}%
+        \setlength{\kw@rblock}{0pt}%
+      \else
+        \setlength{\kw@gap}{\dimexpr\kw@lasty-\kw@cury\relax}%
+        \ifdim\kw@gap<0pt \setlength{\kw@gap}{0pt}\fi
+      \fi
+    \fi
+    \setlength{\kw@lasty}{\kw@cury}%
+  \fi
+  \addtolength{\kw@lblock}{-\kw@gap}%
+  \addtolength{\kw@rblock}{-\kw@gap}%
+  \ifdim\kw@lblock<0pt \setlength{\kw@lblock}{0pt}\fi
+  \ifdim\kw@rblock<0pt \setlength{\kw@rblock}{0pt}\fi
+  \textbf{#1}\textsuperscript{\tiny\color{kwline}\thekwnote}%
+  \setlength{\kw@ymin}{\dimexpr\Gm@bmargin+2pt\relax}%
+  \setlength{\kw@maxdown}{\dimexpr\kw@cury-\kw@ymin-\kw@boxht-8pt\relax}%
+  \ifnum\zref@extractdefault{kw:\thekwid}{posy}{0}=0
+    \setlength{\kw@maxdown}{1000pt}%
+  \fi
+  % 优先放到还能完整落在页面内的一侧
+  \ifdim\kw@lblock>\kw@maxdown
+    \ifdim\kw@rblock>\kw@maxdown
+      \ifdim\kw@lblock>\kw@rblock
+        \def\kw@side{R}%
+        \setlength{\kw@push}{\kw@rblock}%
+      \else
+        \def\kw@side{L}%
+        \setlength{\kw@push}{\kw@lblock}%
+      \fi
+    \else
+      \def\kw@side{R}%
+      \setlength{\kw@push}{\kw@rblock}%
+    \fi
+  \else
+    \ifdim\kw@rblock>\kw@maxdown
+      \def\kw@side{L}%
+      \setlength{\kw@push}{\kw@lblock}%
+    \else
+      \ifdim\kw@lblock>\kw@rblock
+        \def\kw@side{R}%
+        \setlength{\kw@push}{\kw@rblock}%
+      \else
+        \def\kw@side{L}%
+        \setlength{\kw@push}{\kw@lblock}%
+      \fi
+    \fi
+  \fi
+  \expandafter\kw@limitpush\expandafter{\kw@side}%
+  \edef\kw@tmp{\noexpand\kw@put{\the\value{kwid}}{\kw@side}{\the\kw@push}}%
+  \kw@tmp
+  \expandafter\kw@markside\expandafter{\kw@side}%
+  \if\kw@side L%
+    \addtolength{\kw@lblock}{\kw@ht}%
+  \else
+    \addtolength{\kw@rblock}{\kw@ht}%
+  \fi
+}
+\DeclareRobustCommand{\kw}[2]{\kw@impl{#1}{#2}}
+\makeatother
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=teal,
+  urlcolor=teal,
+  citecolor=teal
+}
+\pdfstringdefDisableCommands{%
+  \def\kw#1#2{#1}%
+}
+
+% 章、节标题左对齐（覆盖 ctexbook 默认居中）
+\ctexset{
+  chapter/format = \Huge\bfseries\raggedright,
+  section/format = \Large\bfseries\raggedright,
+  subsection/format = \large\bfseries\raggedright,
+  part/format = \Huge\bfseries\raggedright
+}
+% 图、表题与原书一致：Figure 1.1 Text，不用「图 1.1:」
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,sf,color=kwline},
+  textfont={sf,color=kwink},
+  format=hang,
+  labelsep=quad,
+  justification=justified,
+  singlelinecheck=false,
+  skip=8pt
+}
+\captionsetup[figure]{name=Figure}
+\captionsetup[table]{name=Table}
+
+% 笔记插图单独编号，不占用原书 Figure 1.1…
+\newcounter{notefig}[chapter]
+\renewcommand{\thenotefig}{\thechapter.\arabic{notefig}}
+\newcommand{\notecaption}[1]{%
+  \refstepcounter{notefig}%
+  \par\vspace{0.3em}%
+  {\sffamily\small\color{kwink}%
+   \hangindent=1.6em\hangafter=1
+   \textbf{\color{kwline}笔记图~\thenotefig}\quad #1\par}%
+  \vspace{0.45em}%
+}
+
+\title{Understanding Deep Learning}
+\author{Simon J.D.\ Prince}
+\date{February 8, 2026}
+
+\begin{document}
+
+\frontmatter
+
+{% cover — compact but complete
+  \centering
+  \vspace*{1.2em}
+  \rule{\textwidth}{0.4pt}\\[0.4em]
+  {\LARGE\bfseries Understanding Deep Learning\\[0.3em]}
+  \rule{\textwidth}{0.4pt}\\[1.0em]
+
+  {\large Simon J.D.\ Prince}\\[0.35em]
+  {\normalsize February 8, 2026}\\[0.9em]
+
+  {\normalsize
+  \textbf{Notes by}\\[0.25em]
+  Fei He\quad (ufy)\\[0.2em]
+  \href{mailto:Antarm@outlook.com}{Antarm@outlook.com}\\[0.8em]
+
+  The most recent version of this document can be found at\\
+  \url{http://udlbook.com}.\\[1.0em]}
+
+  {\footnotesize
+  Copyright in this work has been licensed exclusively to The MIT Press,
+  \url{https://mitpress.mit.edu}, which released the final version to the
+  public in December 2023. Inquiries regarding rights should be addressed
+  to the MIT Press, Rights \& Permissions Department.\\[0.6em]
+
+  This work is subject to a Creative Commons
+  \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{CC-BY-NC-ND}
+  license.\\[0.6em]
+
+  I would really appreciate help improving this document. No detail too
+  small! Please contact me with suggestions, factual inaccuracies,
+  ambiguities, questions, and errata via
+  \href{https://github.com/udlbook/udlbook}{github} or by e-mail at
+  \href{mailto:udlbookmail@gmail.com}{udlbookmail@gmail.com}.
+  }
+
+  \vspace{1.0em}
+}
+
+\clearpage
+
+{% dedication + notes on the same page
+  \thispagestyle{empty}
+  \centering
+  \vspace*{1.5em}
+  \begin{minipage}{0.88\textwidth}
+    \centering
+    \rule{\textwidth}{0.4pt}\\[0.8em]
+    {\itshape\large
+    This book is dedicated to Blair, Calvert, Coppola, Ellison,
+    Faulkner, Kerpatenko, Morris, Robinson, Sträussler, Wallace,
+    Waymon, Wojnarowicz, and all the others whose work is even more
+    important and interesting than deep learning.}\\[0.8em]
+    \rule{\textwidth}{0.4pt}
+  \end{minipage}
+
+  \vspace{1.2em}
+  \begin{minipage}{0.92\textwidth}
+    \raggedright
+    \small
+    \noindent\textbf{献词笔记}\\[0.5em]
+    \noindent\textbf{翻译}\\[0.25em]
+    这本书谨献给布莱尔、卡尔弗特、科波拉、埃利森、福克纳、克帕滕科、莫里斯、罗宾逊、施特劳斯勒、华莱士、韦蒙、沃伊纳罗维奇，以及所有其他作品比深度学习更重要、更有趣的人。\\[0.6em]
+
+    \noindent\textbf{解释}\\[0.25em]
+    选中文本是深度学习相关技术书籍的献辞页内容。作者通过列出一长串不同领域的创作者姓名，致敬所有非深度学习领域的工作者，明确表达了对技术之外多元领域价值的肯定，打破了``技术至上''的认知倾向。\\[0.6em]
+
+    \noindent\textbf{内容解析}\\[0.25em]
+    \textbf{名单指向}：列出的姓名覆盖了文学、艺术、音乐、社会运动、公共卫生等多个领域的杰出人物。例如，福克纳是诺贝尔文学奖得主，科波拉是知名电影导演，沃伊纳罗维奇是著名 LGBTQ+ 艺术家与社会活动家，代表了人文艺术、社会科学等多元领域的创作者群体。\\[0.4em]
+    \textbf{核心态度}：将这些领域的工作价值放在深度学习（当前热门的人工智能技术方向）之上，是作者的刻意表达：一方面承认深度学习的技术价值，另一方面更强调人文、艺术、社会等领域的成果对人类社会的独特意义，认为这些领域的创造力和影响力并不弱于前沿技术。\\[0.4em]
+    \textbf{表达意图}：这类献辞通常也暗含作者的创作立场——本书的技术内容最终是服务于更广阔的社会与人文需求，技术并非人类发展的唯一核心目标。
+  \end{minipage}
+}
+
+\clearpage
+\tableofcontents
+\clearpage
+\input{chapters/00_preface}
+\input{chapters/00_acknowledgements}
+\input{chapters/00_attribution}
+
+\mainmatter
+
+% Outline aligned with Understanding Deep Learning (Simon J.D. Prince) TOC
+\part{Supervised learning pipeline}
+\include{chapters/01_introduction/chapter}
+\include{chapters/02_supervised_learning/chapter}
+\include{chapters/03_shallow_neural_networks/chapter}
+\include{chapters/04_deep_neural_networks/chapter}
+\include{chapters/05_loss_functions/chapter}
+\include{chapters/06_fitting_models/chapter}
+\include{chapters/07_gradients_and_initialization/chapter}
+\include{chapters/08_measuring_performance/chapter}
+\include{chapters/09_regularization/chapter}
+
+\part{Architectures}
+\include{chapters/10_convolutional_networks/chapter}
+\include{chapters/11_residual_networks/chapter}
+\include{chapters/12_transformers/chapter}
+\include{chapters/13_graph_neural_networks/chapter}
+
+\part{Unsupervised learning}
+\include{chapters/14_unsupervised_learning/chapter}
+\include{chapters/15_gans/chapter}
+\include{chapters/16_normalizing_flows/chapter}
+\include{chapters/17_variational_autoencoders/chapter}
+\include{chapters/18_diffusion_models/chapter}
+
+\part{Reinforcement learning}
+\include{chapters/19_reinforcement_learning/chapter}
+
+\part{Understanding and ethics}
+\include{chapters/20_why_deep_learning_works/chapter}
+\include{chapters/21_deep_learning_and_ethics/chapter}
+
+\appendix
+\include{chapters/A_notation/chapter}
+\include{chapters/B_mathematics/chapter}
+\include{chapters/C_probability/chapter}
+
+\backmatter
+
+\end{document}
